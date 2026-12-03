@@ -45,8 +45,14 @@ export default defineConfig(({ mode }) => {
     build: {
       outDir: 'dist',
       emptyOutDir: true,
-      // library mode does not minify by default: we want the smallest package
-      minify: true,
+      // library mode does not minify by default: we want the smallest package.
+      // Terser also shortens the private `_xxx` properties (never used outside the component).
+      minify: 'terser',
+      terserOptions: {
+        compress: { passes: 3, pure_getters: true, unsafe_arrows: true },
+        mangle: { properties: { regex: /^_/ } },
+        format: { comments: false },
+      },
       cssMinify: true,
       lib: {
         entry: resolve(import.meta.dirname, 'src/index.js'),
@@ -56,7 +62,7 @@ export default defineConfig(({ mode }) => {
       },
       rollupOptions: {
         external: ['react', 'vue'],
-        output: { exports: 'named', minify: true },
+        output: { exports: 'named' },
       },
     },
     test: {

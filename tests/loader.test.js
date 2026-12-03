@@ -264,6 +264,20 @@ describe('declarative HTML usage', () => {
     expect(el.isOpen).toBe(false);
   });
 
+  it.each([
+    ['ristretto', 'Ristretto · 15 ml'],
+    ['espresso', 'Espresso · 30 ml'],
+    ['lungo', 'Café long · 110 ml'],
+    ['latte', 'Café au lait · 200 ml'],
+    ['cappuccino', 'Cappuccino · 150 ml'],
+  ])('drink "%s": its own vessel exists and the badge reads "%s"', (drink, label) => {
+    const loader = new LithaLoader({ drink });
+    const el = loader.el;
+    expect(part(el, 'stage').dataset.drink).toBe(drink);
+    expect(part(el, 'drinkbadge').textContent).toBe(label);
+    expect(shadow(el).querySelector(`.cup-${drink} .litha-liquid`)).not.toBeNull();
+  });
+
   it('applies custom colours as CSS variables', () => {
     const loader = new LithaLoader({ colors: { primary: '#123456' } });
     expect(loader.el.style.getPropertyValue('--litha-primary')).toBe('#123456');

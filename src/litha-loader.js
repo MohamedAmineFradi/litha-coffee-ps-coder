@@ -3,12 +3,14 @@ import styles from './styles.css?inline';
 import { getTemplate } from './template.js';
 import { playReadyDing, startBrewSound } from './sound.js';
 
-export const DRINKS = Object.freeze(['espresso', 'lungo', 'cappuccino']);
+export const DRINKS = Object.freeze(['ristretto', 'espresso', 'lungo', 'latte', 'cappuccino']);
 
 export const DRINK_LABELS = Object.freeze({
-  espresso: 'Espresso',
-  lungo: 'Café long',
-  cappuccino: 'Cappuccino',
+  ristretto: 'Ristretto · 15 ml',
+  espresso: 'Espresso · 30 ml',
+  lungo: 'Café long · 110 ml',
+  latte: 'Café au lait · 200 ml',
+  cappuccino: 'Cappuccino · 150 ml',
 });
 
 export const DEFAULT_MESSAGES = Object.freeze([
@@ -22,7 +24,6 @@ export const DEFAULT_MESSAGES = Object.freeze([
 export const DEFAULT_READY_MESSAGE = 'Votre café est prêt ☕';
 
 const COLOR_VARS = { primary: '--litha-primary', accent: '--litha-accent', bg: '--litha-bg', text: '--litha-text' };
-const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 const READY_DELAY = 750;
 const READY_DELAY_REDUCED = 150;
 
@@ -67,7 +68,6 @@ export class LithaLoaderElement extends Base {
       drinkbadge: $('drinkbadge'),
       progressfill: $('progressfill'),
     };
-    this._ensureAria();
 
     this._drink = 'espresso';
     this._messages = [...DEFAULT_MESSAGES];
@@ -250,19 +250,6 @@ export class LithaLoaderElement extends Base {
 
   // ---------- internals ----------
 
-  _ensureAria() {
-    const { modal, progressbar, message } = this._els;
-    const set = (el, attr, val) => { if (el && !el.hasAttribute(attr)) el.setAttribute(attr, val); };
-    set(modal, 'role', 'dialog');
-    set(modal, 'aria-modal', 'true');
-    set(modal, 'aria-labelledby', 'litha-title');
-    set(modal, 'tabindex', '-1');
-    set(progressbar, 'role', 'progressbar');
-    set(progressbar, 'aria-valuemin', '0');
-    set(progressbar, 'aria-valuemax', '100');
-    set(message, 'aria-live', 'polite');
-  }
-
   _setDrink(drink) {
     this._drink = DRINKS.includes(drink) ? drink : 'espresso';
     this._els.stage.setAttribute('data-drink', this._drink);
@@ -354,25 +341,12 @@ export class LithaLoaderElement extends Base {
     }
   }
 
+  // Focus trap: the modal holds no interactive control, so Tab / Shift+Tab keep the
+  // focus on the dialog itself while it is open.
   _onKeydown(event) {
-    if (!this._isOpen || event.key !== 'Tab') return;
-    const { modal } = this._els;
-    const focusables = [...modal.querySelectorAll(FOCUSABLE)];
-    const active = this.shadowRoot.activeElement;
-    if (focusables.length === 0) {
+    if (this._isOpen && event.key === 'Tab') {
       event.preventDefault();
-      modal.focus({ preventScroll: true });
-      return;
-    }
-    const first = focusables[0];
-    const last = focusables[focusables.length - 1];
-    const inside = active && modal.contains(active);
-    if (event.shiftKey && (!inside || active === first || active === modal)) {
-      event.preventDefault();
-      last.focus();
-    } else if (!event.shiftKey && (!inside || active === last)) {
-      event.preventDefault();
-      first.focus();
+      this._els.modal.focus({ preventScroll: true });
     }
   }
 

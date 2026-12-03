@@ -4,11 +4,12 @@ import {
   registerLithaLoader,
   clampProgress,
   DRINKS,
+  DRINK_LABELS,
   DEFAULT_MESSAGES,
   DEFAULT_READY_MESSAGE,
 } from './litha-loader.js';
 
-export { LithaLoaderElement, registerLithaLoader, clampProgress, DRINKS, DEFAULT_MESSAGES, DEFAULT_READY_MESSAGE };
+export { LithaLoaderElement, registerLithaLoader, clampProgress, DRINKS, DRINK_LABELS, DEFAULT_MESSAGES, DEFAULT_READY_MESSAGE };
 
 // Statuses whose Response must not carry a body.
 const NULL_BODY_STATUS = [101, 103, 204, 205, 304];

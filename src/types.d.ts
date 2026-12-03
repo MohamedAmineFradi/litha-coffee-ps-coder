@@ -1,6 +1,6 @@
 // Type declarations for litha-coffee-ps-coder (core, ./react and ./vue).
 
-export type LithaDrink = 'espresso' | 'lungo' | 'cappuccino';
+export type LithaDrink = 'ristretto' | 'espresso' | 'lungo' | 'latte' | 'cappuccino';
 
 export interface LithaColors {
   /** Machine / accents. Default: Litha green #006638 */
@@ -68,6 +68,8 @@ export declare class LithaLoader {
 export declare function registerLithaLoader(tagName?: string): void;
 export declare function clampProgress(value: unknown): number;
 export declare const DRINKS: readonly LithaDrink[];
+/** Display name + volume of each drink, e.g. 'Cappuccino · 150 ml'. */
+export declare const DRINK_LABELS: Readonly<Record<LithaDrink, string>>;
 export declare const DEFAULT_MESSAGES: readonly string[];
 export declare const DEFAULT_READY_MESSAGE: string;
 export default LithaLoader;

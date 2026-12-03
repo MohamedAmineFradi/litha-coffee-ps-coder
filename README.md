@@ -65,7 +65,7 @@ loader.destroy();
 | ---------- | --------------------------------------------------- |
 | `open`     | opens the loader                                    |
 | `progress` | switches to determinate mode (`0`–`100`)            |
-| `drink`    | `espresso` \| `lungo` \| `cappuccino` (default `espresso`) |
+| `drink`    | `ristretto` \| `espresso` \| `lungo` \| `latte` \| `cappuccino` (default `espresso`) |
 
 ### JavaScript API
 
@@ -112,7 +112,7 @@ import { LithaLoaderVue } from 'litha-coffee-ps-coder/vue';
 
 | Option | Type | Default |
 |---|---|---|
-| `drink` | `'espresso' \| 'lungo' \| 'cappuccino'` | `'espresso'` |
+| `drink` | `'ristretto' \| 'espresso' \| 'lungo' \| 'latte' \| 'cappuccino'` — each has its own vessel, crema or milk foam, and steam | `'espresso'` |
 | `messages` | `string[]` | funny loading messages |
 | `readyMessage` | `string` | `'Votre café est prêt ☕'` |
 | `colors` | `{ primary, accent, bg, text }` | Litha colours |

@@ -73,16 +73,6 @@
     .hero li strong { font-weight: 700; }
     .hero .caption { margin: 10px 0 0 24px; font-size: 0.85rem; color: var(--muted); }
     .hero-visual { position: relative; max-width: 380px; justify-self: center; width: 100%; }
-    .price-badge {
-      position: absolute; left: -26px; bottom: 70px; z-index: 3;
-      width: 128px; height: 128px; border-radius: 50%;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
-      background: radial-gradient(circle at 30% 25%, #d8ab5c, var(--gold) 60%, #8a5f1e); color: #fff;
-      box-shadow: 0 12px 26px rgb(110 70 20 / 0.35); transform: rotate(-8deg);
-    }
-    .price-badge small { font-size: 0.75rem; font-weight: 600; }
-    .price-badge b { font-family: var(--serif); font-size: 1.9rem; font-weight: 900; line-height: 1; }
-
     /* ---------- sections ---------- */
     section.block { padding: 64px 0 8px; }
     .kicker { display: inline-block; font-weight: 700; color: var(--green); text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.8rem; }
@@ -94,6 +84,25 @@
     label.field { display: flex; flex-direction: column; gap: 6px; font-size: 0.88rem; font-weight: 600; flex: 1 1 130px; }
     select, input[type="color"] { font: inherit; border-radius: 10px; border: 1.5px solid var(--border); background: #fff; padding: 9px 10px; }
     input[type="color"] { padding: 3px; height: 44px; width: 100%; cursor: pointer; }
+    /* drink menu, like the machine's touchscreen */
+    .menu { border: 0; padding: 0; margin: 0 0 18px; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+    .menu legend { font-size: 0.88rem; font-weight: 600; margin-bottom: 8px; padding: 0; }
+    .drink-card {
+      position: relative; display: grid; gap: 2px; padding: 12px 14px; border-radius: 14px; cursor: pointer;
+      background: var(--cream); border: 2px solid transparent; transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .drink-card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgb(60 40 20 / 0.1); }
+    .drink-card input { position: absolute; opacity: 0; pointer-events: none; }
+    .drink-card:has(input:checked) { border-color: var(--green); background: #f1f8f3; }
+    .drink-card:has(input:checked)::after {
+      content: '✓'; position: absolute; top: 8px; right: 10px; width: 22px; height: 22px; border-radius: 50%;
+      display: grid; place-items: center; background: var(--green); color: #fff; font-size: 0.75rem; font-weight: 800;
+    }
+    .drink-card:has(input:focus-visible) { outline: 3px solid var(--gold); outline-offset: 2px; }
+    .dc-name { font-family: var(--serif); font-weight: 800; font-size: 1.05rem; }
+    .dc-vol { font-size: 0.78rem; font-weight: 600; color: var(--green-dark); }
+    .dc-beans { font-size: 0.7rem; letter-spacing: 2px; color: #6d4c41; }
+    .dc-desc { font-size: 0.78rem; color: var(--muted); }
     .check { display: inline-flex; align-items: center; gap: 10px; font-size: 0.92rem; cursor: pointer; }
     .check input { width: 18px; height: 18px; accent-color: var(--green); }
     .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
@@ -124,8 +133,6 @@
       .nav { display: none; }
       .hero { grid-template-columns: 1fr; padding: 36px 22px 30px; }
       .hero-visual { max-width: 340px; }
-      .price-badge { left: -6px; width: 104px; height: 104px; }
-      .price-badge b { font-size: 1.5rem; }
       .btn-big { width: 100%; padding: 18px 20px; }
       .hero .caption { margin-left: 0; text-align: center; }
     }
@@ -162,19 +169,13 @@
         <h1 id="hero-title">Révolutionnez vos temps de chargement&nbsp;!</h1>
         <ul>
           <li>☕ <strong>Une vraie machine Litha</strong> qui remplit votre tasse pendant le chargement</li>
-          <li>🌱 <strong>Éco-conçu</strong> : 0 dépendance, moins de 10 Ko gzip</li>
-          <li>📍 <strong>Partout</strong> : vanilla JS, React, Vue, Angular, accessible et responsive</li>
+          <li>🌱 <strong>Éco-conçu</strong> : 0 dépendance</li>
         </ul>
-        <button class="btn btn-green btn-big" id="hero-cta">Lancez votre café en 2 secondes</button>
+        <button class="btn btn-green btn-big" id="hero-cta">Tester la démo</button>
         <p class="caption">Gratuit, open source et installable en une commande</p>
       </div>
 
       <div class="hero-visual">
-        <div class="price-badge" aria-hidden="true">
-          <small>à partir de :</small>
-          <b>7 Ko</b>
-          <small>par appli</small>
-        </div>
         <!-- live preview, decorative: hidden from assistive tech and not focusable -->
         <div aria-hidden="true" inert>
           <litha-loader id="hero-loader" inline drink="cappuccino"></litha-loader>
@@ -189,15 +190,40 @@
       <div class="grid">
         <div class="card">
           <h3>Votre commande</h3>
-          <div class="row">
-            <label class="field">
-              Boisson
-              <select id="drink">
-                <option value="espresso">Espresso</option>
-                <option value="lungo">Café long</option>
-                <option value="cappuccino">Cappuccino</option>
-              </select>
+          <fieldset class="menu" id="drink">
+            <legend>Choisissez votre boisson</legend>
+            <label class="drink-card">
+              <input type="radio" name="drink" value="ristretto" />
+              <span class="dc-name">Ristretto</span><span class="dc-vol">15 ml · petit</span>
+              <span class="dc-beans" aria-label="Intensité 5 sur 5">●●●●●</span>
+              <span class="dc-desc">Court et très intense</span>
             </label>
+            <label class="drink-card">
+              <input type="radio" name="drink" value="espresso" checked />
+              <span class="dc-name">Espresso</span><span class="dc-vol">30 ml</span>
+              <span class="dc-beans" aria-label="Intensité 4 sur 5">●●●●○</span>
+              <span class="dc-desc">L'original, crème noisette</span>
+            </label>
+            <label class="drink-card">
+              <input type="radio" name="drink" value="lungo" />
+              <span class="dc-name">Café long</span><span class="dc-vol">110 ml</span>
+              <span class="dc-beans" aria-label="Intensité 3 sur 5">●●●○○</span>
+              <span class="dc-desc">Allongé et doux</span>
+            </label>
+            <label class="drink-card">
+              <input type="radio" name="drink" value="latte" />
+              <span class="dc-name">Café au lait</span><span class="dc-vol">200 ml</span>
+              <span class="dc-beans" aria-label="Intensité 2 sur 5">●●○○○</span>
+              <span class="dc-desc">Lait chaud, fine mousse</span>
+            </label>
+            <label class="drink-card">
+              <input type="radio" name="drink" value="cappuccino" />
+              <span class="dc-name">Cappuccino</span><span class="dc-vol">150 ml</span>
+              <span class="dc-beans" aria-label="Intensité 3 sur 5">●●●○○</span>
+              <span class="dc-desc">Dôme de mousse et cacao</span>
+            </label>
+          </fieldset>
+          <div class="row">
             <label class="field">
               Couleur principale
               <input type="color" id="color-primary" value="#006638" />
@@ -223,7 +249,7 @@
             </div>
             <input type="range" id="progress-slider" min="0" max="100" value="0"
                    aria-labelledby="slider-label" aria-describedby="slider-help" />
-            <p id="slider-help" class="hint">Choisissez un niveau puis relâchez : la tasse se remplit jusqu'à ce niveau, puis le café est servi.</p>
+            <p id="slider-help" class="hint">Choisissez un niveau puis relâchez : la tasse se remplira jusqu'au niveau indiqué.</p>
           </div>
 
           <div class="status-log" id="log" role="status">Prêt pour le test.</div>
@@ -267,7 +293,7 @@ const res = await LithaLoader.wrap(fetch('/api'));</code></pre>
   <footer>
     <div class="container">
       <p>☕ Défi <b>Litha Espresso</b> — Nuit de l'Info 2026 — équipe <b>PS_coder_2.0</b></p>
-      <p><a href="https://github.com/Mohamed-Fedi-Belaid/litha-coffee-ps-coder">GitHub</a> · <a href="https://www.npmjs.com/package/litha-coffee-ps-coder">npm</a> · MIT</p>
+      <p><a href="https://github.com/Mohamed-Fedi-Belaid/litha-coffee-ps-coder">GitHub</a> · <a href="https://www.npmjs.com/package/litha-coffee-ps-coder">npm</a></p>
     </div>
   </footer>
 
@@ -295,7 +321,7 @@ const res = await LithaLoader.wrap(fetch('/api'));</code></pre>
     })();
 
     const getOptions = () => ({
-      drink: $('drink').value,
+      drink: document.querySelector('input[name="drink"]:checked').value,
       sound: $('sound').checked,
       colors: {
         primary: $('color-primary').value,
@@ -359,6 +385,7 @@ const res = await LithaLoader.wrap(fetch('/api'));</code></pre>
         loader.setProgress(p);
         $('progress-slider').value = String(p);
         $('slider-val').textContent = `${p} %`;
+        $('slider-help').textContent = `Progression automatique : ${p} %.`;
         await wait(110);
       }
       await loader.stop();
@@ -369,7 +396,9 @@ const res = await LithaLoader.wrap(fetch('/api'));</code></pre>
     // The loader is a full-screen modal: it would cover the slider. So the slider only
     // picks a level; on release the loader opens, fills up to that level, then serves.
     $('progress-slider').addEventListener('input', (e) => {
-      $('slider-val').textContent = `${e.target.value} %`;
+      const target = Number(e.target.value);
+      $('slider-val').textContent = `${target} %`;
+      $('slider-help').textContent = `Niveau sélectionné : ${target} %. La tasse se remplira jusqu'à ce niveau.`;
     });
     $('progress-slider').addEventListener('change', async (e) => {
       if (manualLoader) return;
@@ -385,7 +414,10 @@ const res = await LithaLoader.wrap(fetch('/api'));</code></pre>
       await manualLoader.stop();
       manualLoader.destroy();
       manualLoader = null;
-      $('log').textContent = `Niveau ${target} % affiché, puis café servi.`;
+      $('log').textContent = target === 100
+        ? 'Niveau 100 % atteint : café servi.'
+        : `Niveau ${target} % affiché.`;
+      $('slider-help').textContent = `Niveau sélectionné : ${target} %. La tasse est remplie jusqu'à ce niveau.`;
     });
 
     // Simulated stream used as a fallback if the remote API is blocked or offline

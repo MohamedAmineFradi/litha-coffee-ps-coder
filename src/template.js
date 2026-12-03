@@ -12,7 +12,27 @@
 // (--progress 0..1, --litha-primary, --litha-accent, --litha-bg, --litha-text).
 import { LOGO_SVG } from './logo.js';
 
-export const CUP_CLIP_ID = 'litha-cup-clip';
+// One vessel per drink: [name, outline path, rim y, liquid height, handle path, surface layer height].
+// Only the vessel matching data-drink is shown (CSS); its liquid rises with --progress.
+const CUPS = [
+  ['ristretto', 'M145 296 L148 316 Q160 321 172 316 L175 296 Z', 296, 24, 'M174 299 q9 1 7 8 q-2 6 -9 4', 3],
+  ['espresso', 'M138 282 L142 316 Q160 323 178 316 L182 282 Z', 282, 40, 'M181 288 q12 1 10 12 q-2 8 -12 6', 4],
+  ['lungo', 'M134 254 L136 316 Q160 324 184 316 L186 254 Z', 254, 68, 'M185 264 q17 2 14 19 q-3 13 -16 9', 4],
+  ['latte', 'M139 234 L142 318 Q160 322 178 318 L181 234 Z', 234, 86, '', 12],
+  ['cappuccino', 'M126 274 Q128 318 160 321 Q192 318 194 274 Z', 274, 48, 'M192 282 q15 2 12 15 q-3 10 -15 7', 12],
+];
+
+const cup = ([name, d, top, h, handle, foam]) => `
+  <g class="litha-cup cup-${name}" style="--h:${h}px">
+    <clipPath id="litha-clip-${name}"><path d="${d}"/></clipPath>
+    ${handle ? `<ellipse class="cup-saucer" cx="160" cy="321" rx="${name === 'ristretto' ? 24 : 36}" ry="4"/><path class="cup-handle" d="${handle}"/>` : ''}
+    <path class="cup-body" d="${d}"/>
+    <g clip-path="url(#litha-clip-${name})"><g class="litha-liquid">
+      <rect x="120" y="${top}" width="80" height="${h + 8}" fill="url(#litha-coffee-grad)"/>
+      <path class="litha-wave" d="M100 ${top + 1} q8 -3 16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 V ${top + foam} H 100 Z"/>
+    </g></g>
+    ${name === 'cappuccino' ? `<g class="foam-dome"><path d="M127 275 Q160 252 193 275 Z"/><circle cx="150" cy="268" r="1.6"/><circle cx="163" cy="264" r="1.4"/><circle cx="172" cy="269" r="1.6"/></g>` : ''}
+  </g>`;
 
 const bean = (x, y, r, cls) => `
     <g transform="translate(${x} ${y}) rotate(${r})"><g class="litha-bean ${cls}">
@@ -36,9 +56,6 @@ export const MACHINE_SVG = `
       <stop offset="0" stop-color="#8a5a3a"/>
       <stop offset="1" stop-color="#3d2112"/>
     </radialGradient>
-    <clipPath id="${CUP_CLIP_ID}">
-      <path d="M134 268 L139 318 Q160 326 181 318 L186 268 Z"/>
-    </clipPath>
   </defs>
 
   <!-- floating beans (like the litha-espresso.fr hero) -->
@@ -80,33 +97,13 @@ export const MACHINE_SVG = `
     <rect x="66" y="344" width="188" height="10" rx="5" fill="#1b1b1b" opacity="0.85"/>
   </g>
 
-  <!-- coffee stream (two spouts) -->
+  <!-- coffee stream (two spouts; the right one pours milk for milky drinks) -->
   <g class="litha-stream">
     <path class="litha-stream-line" d="M155 223 V 320" stroke="url(#litha-coffee-grad)" stroke-width="3.5" stroke-linecap="round"/>
     <path class="litha-stream-line" d="M165 223 V 320" stroke="url(#litha-coffee-grad)" stroke-width="3.5" stroke-linecap="round"/>
   </g>
 
-  <!-- cup -->
-  <g class="litha-cup">
-    <ellipse cx="160" cy="321" rx="34" ry="4" fill="#efe7da"/>
-    <path d="M134 268 L139 318 Q160 326 181 318 L186 268 Z" fill="#fbf8f3" stroke="#d8cdbd" stroke-width="2"/>
-    <path d="M185 276 q15 2 12 15 q-3 10 -15 7" fill="none" stroke="#fbf8f3" stroke-width="6" stroke-linecap="round"/>
-    <g clip-path="url(#${CUP_CLIP_ID})">
-      <!-- moved down by (1 - --progress) * 56 in CSS: 0 = empty, 1 = full -->
-      <g class="litha-liquid">
-        <rect x="128" y="272" width="64" height="60" fill="url(#litha-coffee-grad)"/>
-        <path class="litha-wave" d="M116 272 q8 -4 16 0 t16 0 t16 0 t16 0 t16 0 t16 0 V 280 H 116 Z" fill="url(#litha-coffee-grad)"/>
-      </g>
-    </g>
-    <circle cx="160" cy="300" r="6" fill="var(--litha-primary, #006638)" opacity="0.9"/>
-    <!-- cappuccino foam -->
-    <g class="litha-foam">
-      <path d="M135 270 q6 -7 13 0 q6 -7 12 0 q6 -7 13 0 q6 -7 12 0 L185 270 Z" fill="#f6ead8"/>
-      <circle class="litha-foam-bubble" cx="146" cy="264" r="2.5" fill="#fffaf2"/>
-      <circle class="litha-foam-bubble" cx="160" cy="262" r="3" fill="#fffaf2"/>
-      <circle class="litha-foam-bubble" cx="174" cy="264" r="2.5" fill="#fffaf2"/>
-    </g>
-  </g>
+  <!-- vessels (one per drink) -->${CUPS.map(cup).join('')}
 
   <!-- steam (white on the black front) -->
   <g class="litha-steam">
