@@ -34,7 +34,7 @@ export interface LithaLoaderOptions {
 
 export type LithaLoaderEvent = 'litha-open' | 'litha-ready' | 'litha-close';
 
-/** The <litha-loader> custom element. Attributes: `open`, `progress`, `drink`. */
+/** The <litha-loader> custom element. Attributes: `open`, `progress`, `drink`, `inline` (render in the page flow instead of a modal). */
 export declare class LithaLoaderElement extends HTMLElement {
   static readonly observedAttributes: string[];
   readonly isOpen: boolean;

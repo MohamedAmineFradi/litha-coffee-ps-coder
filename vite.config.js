@@ -1,6 +1,20 @@
 import { defineConfig } from 'vite';
 import { resolve } from 'node:path';
 
+// Collapse the whitespace of the HTML/SVG template literals (template.js, logo.js):
+// minifiers never touch string contents, and these strings are most of the bundle.
+const compactTemplates = () => ({
+  name: 'litha-compact-templates',
+  enforce: 'pre',
+  transform(code, id) {
+    if (!/[\\/]src[\\/](template|logo)\.js$/.test(id)) return null;
+    return code.replace(/`[^`]*`/g, (str) => str
+      .replace(/<!--[\s\S]*?-->/g, '')
+      .replace(/>\s+</g, '><')
+      .replace(/\s+/g, ' '));
+  },
+});
+
 // npm library build (-> dist/)
 //   `vite build`                  : core, ESM + UMD (src/index.js)
 //   `vite build --mode adapters`  : React / Vue adapters, ESM, core kept external
@@ -27,9 +41,13 @@ export default defineConfig(({ mode }) => {
   }
 
   return {
+    plugins: [compactTemplates()],
     build: {
       outDir: 'dist',
       emptyOutDir: true,
+      // library mode does not minify by default: we want the smallest package
+      minify: true,
+      cssMinify: true,
       lib: {
         entry: resolve(import.meta.dirname, 'src/index.js'),
         name: 'LithaLoader',
@@ -38,7 +56,7 @@ export default defineConfig(({ mode }) => {
       },
       rollupOptions: {
         external: ['react', 'vue'],
-        output: { exports: 'named' },
+        output: { exports: 'named', minify: true },
       },
     },
     test: {

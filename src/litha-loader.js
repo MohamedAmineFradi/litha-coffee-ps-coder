@@ -279,8 +279,13 @@ export class LithaLoaderElement extends Base {
 
   _show() {
     const { overlay, modal } = this._els;
+    // `inline`: rendered in the page flow (e.g. a preview card) instead of a blocking modal.
+    const inline = this.hasAttribute('inline');
     this._isOpen = true;
-    this._prevFocus = deepActiveElement();
+    this._prevFocus = inline ? null : deepActiveElement();
+    modal.setAttribute('role', inline ? 'group' : 'dialog');
+    if (inline) modal.removeAttribute('aria-modal');
+    else modal.setAttribute('aria-modal', 'true');
 
     overlay.hidden = false;
     void overlay.offsetWidth; // reflow so the opacity transition runs
@@ -294,8 +299,10 @@ export class LithaLoaderElement extends Base {
       this._els.message.textContent = this._messages[this._msgIndex];
     }, this._messageInterval);
 
-    document.addEventListener('keydown', this._onKeydown, true);
-    modal.focus({ preventScroll: true });
+    if (!inline) {
+      document.addEventListener('keydown', this._onKeydown, true);
+      modal.focus({ preventScroll: true });
+    }
     this._emit('litha-open');
   }
 
