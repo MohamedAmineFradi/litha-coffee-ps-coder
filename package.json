@@ -1,0 +1,73 @@
+{
+  "name": "litha-coffee-ps-coder",
+  "version": "0.1.0",
+  "description": "Loader web component: a Litha Espresso coffee machine fills a cup while your app loads. Framework-free, accessible, zero dependencies.",
+  "author": "PS_coder_2.0",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/litha-loader.umd.cjs",
+  "module": "./dist/litha-loader.js",
+  "types": "./src/types.d.ts",
+  "unpkg": "./dist/litha-loader.umd.cjs",
+  "jsdelivr": "./dist/litha-loader.umd.cjs",
+  "exports": {
+    ".": {
+      "types": "./src/types.d.ts",
+      "import": "./dist/litha-loader.js",
+      "require": "./dist/litha-loader.umd.cjs"
+    },
+    "./react": {
+      "types": "./src/types.d.ts",
+      "import": "./dist/react.js"
+    },
+    "./vue": {
+      "types": "./src/types.d.ts",
+      "import": "./dist/vue.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src/types.d.ts",
+    "README.md"
+  ],
+  "sideEffects": true,
+  "scripts": {
+    "dev": "vite --config vite.demo.config.js",
+    "build": "vite build && vite build --mode adapters",
+    "build:demo": "vite build --config vite.demo.config.js",
+    "preview": "vite preview --config vite.demo.config.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "size": "node scripts/size.js",
+    "prepublishOnly": "npm test && npm run build"
+  },
+  "keywords": [
+    "loader",
+    "spinner",
+    "coffee",
+    "web-component",
+    "custom-element",
+    "progress",
+    "accessibility",
+    "litha",
+    "nuit-de-l-info"
+  ],
+  "peerDependencies": {
+    "react": ">=17",
+    "vue": ">=3"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "vue": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "happy-dom": "^21.0.4",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}

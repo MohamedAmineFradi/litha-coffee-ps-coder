@@ -1,0 +1,106 @@
+/* DEV 2 — visual skin. Injected into the Shadow DOM (imported with ?inline).
+   Brand colours taken from litha-espresso.fr (green #006638 / #165c2e, cream #fef6ec). */
+
+:host {
+  --litha-primary: #006638;
+  --litha-accent: #6f4e37;
+  --litha-bg: #fef6ec;
+  --litha-text: #1d2b22;
+  --progress: 0;
+  --litha-coffee: var(--litha-accent);
+  --litha-foam-color: #e9d3b4;
+  all: initial;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+[hidden] { display: none !important; }
+
+.litha-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgb(10 30 20 / 0.55);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.litha-overlay.open { opacity: 1; }
+
+.litha-modal {
+  width: min(92vw, 340px);
+  padding: 20px 20px 16px;
+  border-radius: 20px;
+  background: var(--litha-bg);
+  color: var(--litha-text);
+  box-shadow: 0 20px 50px rgb(0 0 0 / 0.3);
+  text-align: center;
+  outline: none;
+}
+.litha-modal:focus-visible { outline: 3px solid var(--litha-primary); outline-offset: 3px; }
+
+.litha-title { margin: 0 0 8px; font-size: 1.05rem; font-weight: 700; color: var(--litha-primary); }
+
+.litha-svg { width: 100%; max-width: 220px; height: auto; display: block; margin: 0 auto; }
+
+/* machine */
+.litha-body { fill: var(--litha-primary); }
+.litha-panel { fill: #165c2e; }
+.litha-brand { fill: var(--litha-bg); font: 700 14px/1 system-ui, sans-serif; letter-spacing: 3px; }
+.litha-light { fill: #9be2b9; }
+.litha-head, .litha-spout { fill: #2b2b2b; }
+.litha-tray { fill: #2b2b2b; }
+.litha-cup { fill: rgb(255 255 255 / 0.25); stroke: var(--litha-text); stroke-width: 3; }
+
+/* coffee level = --progress (0..1) */
+.litha-coffee {
+  fill: var(--litha-coffee);
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transform: scaleY(var(--progress));
+  transition: transform 0.3s ease-out;
+}
+.litha-foam { fill: var(--litha-foam-color); opacity: 0; transform-box: fill-box; transform-origin: 50% 100%;
+  transform: translateY(calc((1 - var(--progress)) * 67px)); transition: transform 0.3s ease-out; }
+
+/* drinks */
+.litha-stage[data-drink='lungo'] { --litha-coffee: #8b5e3c; }
+.litha-stage[data-drink='cappuccino'] { --litha-coffee: #a6784f; }
+.litha-stage[data-drink='cappuccino'] .litha-foam { opacity: 1; }
+
+/* stream: visible only while pouring */
+.litha-stream { fill: var(--litha-coffee); opacity: 0; transform-box: fill-box; transform-origin: 50% 0; }
+.is-pouring .litha-stream { opacity: 1; animation: litha-pour 0.6s linear infinite; }
+
+/* indeterminate: the cup fills and empties in a loop */
+[data-mode='indeterminate'].is-pouring .litha-coffee { animation: litha-fill 2.4s ease-in-out infinite; }
+
+/* ready */
+.litha-steam { fill: none; stroke: #b9b9b9; stroke-width: 3; stroke-linecap: round; opacity: 0; }
+.is-ready .litha-steam { opacity: 0.8; animation: litha-steam 1.2s ease-in-out infinite; }
+.is-ready .litha-light { fill: #ffd166; }
+
+.litha-message { min-height: 1.4em; margin: 10px 0 8px; font-size: 0.95rem; }
+
+.litha-progress { height: 8px; border-radius: 999px; background: rgb(0 0 0 / 0.1); overflow: hidden; }
+.litha-progress-fill {
+  height: 100%;
+  width: 100%;
+  background: var(--litha-primary);
+  transform-origin: 0 50%;
+  transform: scaleX(var(--progress));
+  transition: transform 0.3s ease-out;
+}
+[data-mode='indeterminate'] ~ .litha-progress .litha-progress-fill { animation: litha-bar 1.4s ease-in-out infinite; }
+.litha-progresstext { display: block; margin-top: 6px; font-size: 0.8rem; opacity: 0.75; min-height: 1em; }
+
+@keyframes litha-pour { from { transform: scaleY(0.9); } to { transform: scaleY(1); } }
+@keyframes litha-fill { 0% { transform: scaleY(0.05); } 80% { transform: scaleY(0.85); } 100% { transform: scaleY(0.05); } }
+@keyframes litha-steam { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes litha-bar { 0% { transform: translateX(-100%) scaleX(0.4); } 100% { transform: translateX(100%) scaleX(0.4); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  [data-mode='indeterminate'] .litha-coffee { transform: scaleY(0.5); }
+}

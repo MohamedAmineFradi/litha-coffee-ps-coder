@@ -1,0 +1,94 @@
+// Type declarations for litha-coffee-ps-coder (core, ./react and ./vue).
+
+export type LithaDrink = 'espresso' | 'lungo' | 'cappuccino';
+
+export interface LithaColors {
+  /** Machine / accents. Default: Litha green #006638 */
+  primary?: string;
+  /** Coffee colour. Default: #6f4e37 */
+  accent?: string;
+  /** Modal background. Default: #fef6ec */
+  bg?: string;
+  /** Text colour. Default: #1d2b22 */
+  text?: string;
+}
+
+export interface LithaLoaderOptions {
+  /** Drink poured by the machine. Default: 'espresso' */
+  drink?: LithaDrink;
+  /** Rotating loading messages (announced politely to screen readers). */
+  messages?: string[];
+  /** Message shown when the coffee is ready. Default: 'Votre café est prêt ☕' */
+  readyMessage?: string;
+  /** Theme colours (CSS variables on the host). */
+  colors?: LithaColors;
+  /** Play a short "ding" when ready. Default: false */
+  sound?: boolean;
+  /** Wait this many ms before showing; skipped entirely if stop() comes first. Default: 0 */
+  delay?: number;
+  /** Interval between messages in ms (min 500). Default: 2200 */
+  messageInterval?: number;
+  /** Where the element is mounted. Default: document.body */
+  container?: HTMLElement;
+}
+
+export type LithaLoaderEvent = 'litha-open' | 'litha-ready' | 'litha-close';
+
+/** The <litha-loader> custom element. Attributes: `open`, `progress`, `drink`. */
+export declare class LithaLoaderElement extends HTMLElement {
+  static readonly observedAttributes: string[];
+  readonly isOpen: boolean;
+  readonly isPending: boolean;
+  /** 0..100, or null in indeterminate mode. */
+  readonly progress: number | null;
+  configure(options?: Omit<LithaLoaderOptions, 'container'>): this;
+  start(): this;
+  setProgress(value: number | string): this;
+  stop(immediate?: boolean): Promise<void>;
+}
+
+export declare class LithaLoader {
+  constructor(options?: LithaLoaderOptions);
+  readonly options: LithaLoaderOptions;
+  readonly el: LithaLoaderElement;
+  readonly isOpen: boolean;
+  start(): this;
+  setProgress(value: number): this;
+  stop(immediate?: boolean): Promise<void>;
+  destroy(): void;
+  /**
+   * Show the loader while a promise runs. A fetch Response with Content-Length
+   * gives real progress and is returned intact (still readable).
+   */
+  static wrap<T>(input: Promise<T> | (() => Promise<T>), options?: LithaLoaderOptions): Promise<T>;
+}
+
+export declare function registerLithaLoader(tagName?: string): void;
+export declare function clampProgress(value: unknown): number;
+export declare const DRINKS: readonly LithaDrink[];
+export declare const DEFAULT_MESSAGES: readonly string[];
+export declare const DEFAULT_READY_MESSAGE: string;
+export default LithaLoader;
+
+// ---- litha-coffee-ps-coder/react ----
+export interface LithaLoaderReactProps extends Omit<LithaLoaderOptions, 'container'> {
+  open?: boolean;
+  progress?: number;
+  onReady?: (event: Event) => void;
+  onClose?: (event: Event) => void;
+}
+export declare function LithaLoaderReact(props: LithaLoaderReactProps): unknown;
+
+// ---- litha-coffee-ps-coder/vue ----
+export declare const LithaLoaderVue: unknown;
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'litha-loader': LithaLoaderElement;
+  }
+  interface HTMLElementEventMap {
+    'litha-open': CustomEvent<void>;
+    'litha-ready': CustomEvent<void>;
+    'litha-close': CustomEvent<void>;
+  }
+}
