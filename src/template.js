@@ -2,6 +2,7 @@
 // CONTRACT with litha-loader.js (keep these selectors):
 //   [data-el="overlay"] [data-el="modal"] [data-el="stage"]
 //   [data-el="message"] [data-el="progressbar"] [data-el="progresstext"]
+//   [data-el="drinkbadge"] [data-el="progressfill"]
 //   and an element with id="litha-title" (target of aria-labelledby).
 // The JS drives the visuals only through: data-drink / data-mode / .is-pouring / .is-ready
 // on the stage, .open + [hidden] on the overlay, and the CSS variables on :host
@@ -128,13 +129,16 @@ export function getTemplate() {
   return `
 <div class="overlay" data-el="overlay" hidden>
   <div class="modal" data-el="modal" role="dialog" aria-modal="true" aria-labelledby="litha-title" tabindex="-1">
-    <h2 id="litha-title" class="title">Votre café se prépare</h2>
+    <div class="modal-top">
+      <h2 id="litha-title" class="title">Votre café se prépare</h2>
+      <span class="drink-badge" data-el="drinkbadge">Espresso</span>
+    </div>
     <div class="machine-stage" data-el="stage" data-drink="espresso" data-mode="indeterminate">
       ${MACHINE_SVG}
     </div>
     <p class="message" data-el="message" aria-live="polite"></p>
     <div class="progress-bar" data-el="progressbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Préparation du café">
-      <div class="progress-fill"></div>
+      <div class="progress-fill" data-el="progressfill"></div>
     </div>
     <span class="progress-text" data-el="progresstext" aria-hidden="true"></span>
   </div>

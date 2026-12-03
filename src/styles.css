@@ -46,7 +46,32 @@
 }
 .modal:focus-visible { outline: 3px solid var(--litha-primary); outline-offset: 3px; }
 
-.title { margin: 0 0 4px; font-size: 1.05rem; font-weight: 700; color: var(--litha-primary); }
+.modal-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.title { margin: 0; font-size: 1.05rem; font-weight: 700; color: var(--litha-primary); }
+
+.drink-badge {
+  flex: none;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--litha-accent) 22%, transparent);
+  color: var(--litha-primary);
+  border: 1px solid color-mix(in srgb, var(--litha-accent) 45%, transparent);
+}
+
+@supports not (background: color-mix(in srgb, red 20%, transparent)) {
+  .drink-badge { background: rgb(217 164 65 / 0.18); border-color: rgb(217 164 65 / 0.45); }
+}
 .message { min-height: 1.4em; margin: 6px 0 10px; font-size: 0.95rem; }
 
 .progress-bar { height: 6px; border-radius: 999px; background: rgb(0 0 0 / 0.1); overflow: hidden; }
@@ -57,7 +82,11 @@
   transform: scaleX(var(--progress));
   transition: transform 0.3s ease-out;
 }
-[data-mode='indeterminate'] ~ .progress-bar .progress-fill { animation: litha-bar 1.4s ease-in-out infinite; }
+.progress-fill.is-indeterminate {
+  width: 100%;
+  transform: none;
+  animation: litha-bar 1.4s ease-in-out infinite;
+}
 .progress-text { display: block; min-height: 1em; margin-top: 6px; font-size: 0.8rem; opacity: 0.75; }
 
 .machine-stage[data-drink='lungo'] { --litha-coffee: #6b4a35; --litha-coffee-top: #8b6347; }

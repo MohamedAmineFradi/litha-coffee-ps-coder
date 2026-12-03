@@ -5,6 +5,12 @@ import { playReadyDing } from './sound.js';
 
 export const DRINKS = Object.freeze(['espresso', 'lungo', 'cappuccino']);
 
+export const DRINK_LABELS = Object.freeze({
+  espresso: 'Espresso',
+  lungo: 'Café long',
+  cappuccino: 'Cappuccino',
+});
+
 export const DEFAULT_MESSAGES = Object.freeze([
   'Mouture des grains…',
   'Le café coule, pas le site…',
@@ -58,6 +64,8 @@ export class LithaLoaderElement extends Base {
       message: $('message'),
       progressbar: $('progressbar'),
       progresstext: $('progresstext'),
+      drinkbadge: $('drinkbadge'),
+      progressfill: $('progressfill'),
     };
     this._ensureAria();
 
@@ -252,10 +260,12 @@ export class LithaLoaderElement extends Base {
   _setDrink(drink) {
     this._drink = DRINKS.includes(drink) ? drink : 'espresso';
     this._els.stage.setAttribute('data-drink', this._drink);
+    if (this._els.drinkbadge) this._els.drinkbadge.textContent = DRINK_LABELS[this._drink];
   }
 
   _setMode(mode) {
     this._els.stage.setAttribute('data-mode', mode);
+    this._els.progressfill?.classList.toggle('is-indeterminate', mode === 'indeterminate');
   }
 
   _setIndeterminate() {
