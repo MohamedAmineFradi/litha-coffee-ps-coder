@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Litha Coffee Loading — PS_coder_2.0</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>☕</text></svg>" />
   <style>
     :root {
       --bg: #f6f1e9;
@@ -200,7 +201,7 @@
   </style>
 </head>
 <body>
-  <div class="container">
+  <main class="container">
     <header>
       <div>
         <span class="badge">Nuit de l'Info 2026 • PS_coder_2.0</span>
@@ -250,10 +251,14 @@
 
         <div class="slider-box">
           <div class="slider-head">
-            <span>Contrôle manuel de la progression</span>
+            <span id="slider-label">Contrôle manuel de la progression</span>
             <span id="slider-val">0 %</span>
           </div>
-          <input type="range" id="progress-slider" min="0" max="100" value="0" />
+          <input type="range" id="progress-slider" min="0" max="100" value="0"
+                 aria-labelledby="slider-label" aria-describedby="slider-help" />
+          <p id="slider-help" style="margin: 6px 0 0; font-size: 0.8rem; color: var(--muted);">
+            Choisissez un niveau puis relâchez : la tasse se remplit jusqu'à ce niveau, puis le café est servi.
+          </p>
         </div>
 
         <div class="status-log" id="log">Prêt pour le test.</div>
@@ -270,7 +275,7 @@
         <pre><code id="code-preview"></code></pre>
       </section>
     </div>
-  </div>
+  </main>
 
   <script type="module">
     import { LithaLoader } from './src/index.js';
@@ -339,19 +344,26 @@
       $('log').textContent = 'Progression terminée (100 %).';
     });
 
-    $('progress-slider').addEventListener('input', async (e) => {
-      const val = Number(e.target.value);
-      $('slider-val').textContent = `${val} %`;
-      if (!manualLoader) {
-        manualLoader = new LithaLoader(getOptions()).start();
+    // The loader is a full-screen modal: it would cover the slider. So the slider only
+    // picks a level; on release the loader opens, fills up to that level, then serves.
+    $('progress-slider').addEventListener('input', (e) => {
+      $('slider-val').textContent = `${e.target.value} %`;
+    });
+    $('progress-slider').addEventListener('change', async (e) => {
+      if (manualLoader) return;
+      const target = Number(e.target.value);
+      $('log').textContent = `Remplissage jusqu'à ${target} %…`;
+      manualLoader = new LithaLoader(getOptions()).start();
+      for (let p = 0; p <= target; p += 2) {
+        manualLoader.setProgress(p);
+        await wait(25);
       }
-      manualLoader.setProgress(val);
-      if (val >= 100) {
-        await manualLoader.stop();
-        manualLoader.destroy();
-        manualLoader = null;
-        $('log').textContent = '100 % atteint via le curseur.';
-      }
+      manualLoader.setProgress(target);
+      await wait(1500);
+      await manualLoader.stop();
+      manualLoader.destroy();
+      manualLoader = null;
+      $('log').textContent = `Niveau ${target} % affiché, puis café servi.`;
     });
 
     // Stream simulé en secours si l'appel réseau distant est bloqué ou lent
