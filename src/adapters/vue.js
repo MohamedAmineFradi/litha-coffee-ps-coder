@@ -14,6 +14,7 @@ export const LithaLoaderVue = defineComponent({
     readyMessage: { type: String, default: undefined },
     colors: { type: Object, default: undefined },
     sound: { type: Boolean, default: undefined },
+    volume: { type: Number, default: undefined },
     delay: { type: Number, default: undefined },
   },
   emits: ['ready', 'close'],
@@ -21,7 +22,7 @@ export const LithaLoaderVue = defineComponent({
     const el = ref(null);
     const configure = () => el.value?.configure({
       drink: props.drink, messages: props.messages, readyMessage: props.readyMessage,
-      colors: props.colors, sound: props.sound, delay: props.delay,
+      colors: props.colors, sound: props.sound, volume: props.volume, delay: props.delay,
     });
     const onReady = (e) => emit('ready', e);
     const onClose = (e) => emit('close', e);
@@ -38,7 +39,7 @@ export const LithaLoaderVue = defineComponent({
       el.value?.removeEventListener('litha-close', onClose);
     });
 
-    watch(() => [props.drink, props.messages, props.readyMessage, props.colors, props.sound, props.delay], configure, { deep: true });
+    watch(() => [props.drink, props.messages, props.readyMessage, props.colors, props.sound, props.volume, props.delay], configure, { deep: true });
     watch(() => props.progress, (p) => { if (p != null) el.value?.setProgress(p); });
     watch(() => props.open, (o) => (o ? el.value?.start() : el.value?.stop()));
 

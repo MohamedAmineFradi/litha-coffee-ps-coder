@@ -58,7 +58,6 @@ export const MACHINE_SVG = `
     <g fill="#5a3522">
       <ellipse cx="138" cy="52" rx="6" ry="4"/><ellipse cx="152" cy="55" rx="6" ry="4" transform="rotate(20 152 55)"/>
       <ellipse cx="167" cy="52" rx="6" ry="4"/><ellipse cx="181" cy="55" rx="6" ry="4" transform="rotate(-20 181 55)"/>
-      <ellipse cx="145" cy="44" rx="6" ry="4" transform="rotate(-15 145 44)"/><ellipse cx="174" cy="44" rx="6" ry="4"/>
     </g>
     <!-- body -->
     <rect x="84" y="62" width="152" height="282" rx="10" fill="url(#litha-body-grad)" stroke="#d3ccc0" stroke-width="2"/>
@@ -66,7 +65,6 @@ export const MACHINE_SVG = `
     <rect x="112" y="74" width="96" height="262" rx="8" fill="#151515"/>
     <!-- touchscreen -->
     <rect x="126" y="88" width="68" height="78" rx="5" fill="var(--litha-primary, #006638)"/>
-    <rect x="130" y="92" width="60" height="70" rx="3" fill="none" stroke="#ffffff" stroke-opacity="0.25"/>
     <text x="160" y="122" text-anchor="middle" class="litha-screen-brand">Litha</text>
     <text x="160" y="136" text-anchor="middle" class="litha-screen-sub">ESPRESSO</text>
     <rect x="136" y="148" width="48" height="5" rx="2.5" fill="#ffffff" fill-opacity="0.25"/>
@@ -78,7 +76,6 @@ export const MACHINE_SVG = `
     <rect x="162" y="216" width="6" height="7" rx="1.5" fill="#3a3a3a"/>
     <!-- drip tray -->
     <rect x="118" y="322" width="84" height="10" rx="3" fill="#2b2b2b"/>
-    <path d="M126 327 H194" stroke="#444" stroke-width="2" stroke-dasharray="4 3"/>
     <!-- counter -->
     <rect x="66" y="344" width="188" height="10" rx="5" fill="#1b1b1b" opacity="0.85"/>
   </g>
@@ -140,7 +137,6 @@ export function getTemplate() {
     <div class="progress-bar" data-el="progressbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Préparation du café">
       <div class="progress-fill" data-el="progressfill"></div>
     </div>
-    <p class="made-with">Made with respect · Litha Espresso</p>
   </div>
 </div>`;
 }

@@ -110,49 +110,16 @@ import { LithaLoaderVue } from 'litha-coffee-ps-coder/vue';
 
 ## Options
 
-| Option            | Type                                 | Default                       |
-| ----------------- | ------------------------------------ | ----------------------------- |
-| `drink`           | `'espresso' \| 'lungo' \| 'cappuccino'` | `'espresso'`              |
-| `messages`        | `string[]`                           | funny loading messages        |
-| `messageInterval` | `number` (ms, min 500)               | `2200`                        |
-| `readyMessage`    | `string`                             | `'Votre café est prêt ☕'`    |
-| `colors`          | `{ primary, accent, bg, text }`      | Litha colours                 |
-| `sound`           | `boolean`                            | `false`                       |
-| `delay`           | `number` (ms) — never shown at all if loading finishes first | `0`   |
-| `container`       | `HTMLElement` (mount point)           | `document.body`               |
+| Option | Type | Default |
+|---|---|---|
+| `drink` | `'espresso' \| 'lungo' \| 'cappuccino'` | `'espresso'` |
+| `messages` | `string[]` | funny loading messages |
+| `readyMessage` | `string` | `'Votre café est prêt ☕'` |
+| `colors` | `{ primary, accent, bg, text }` | Litha colours |
+| `sound` | `boolean` | `false` |
+| `delay` | `number` (ms) — not shown at all if loading finishes first | `0` |
 
-## API reference
-
-- `new LithaLoader(options?)` — creates and mounts the element, applies options
-- `.start()` — opens the loader (after `delay` ms if set); chainable
-- `.setProgress(value)` — determinate mode, clamped to `0..100`; chainable
-- `.stop(immediate?)` — shows the "ready" state, then closes
-- `.destroy()` — removes the element (timers and listeners are cleaned up)
-- `.isOpen` — whether the loader is currently visible
-- `LithaLoader.wrap(input, options?)` — show the loader for the duration of a
-  promise or a fetch Response (see above)
-
-Lower level: the `<litha-loader>` element itself exposes `configure()`,
-`start()`, `setProgress()`, `stop()`, `isOpen`, `isPending`, `progress`, and
-`registerLithaLoader(tagName?)` registers a custom tag name if you need one.
-
-## Events
-
-| Event          | Fired when                          |
-| -------------- | ----------------------------------- |
-| `litha-open`   | the loader becomes visible          |
-| `litha-ready`  | the "coffee ready" state is shown   |
-| `litha-close`  | the loader is fully closed          |
-
-## Accessibility
-
-- `role="dialog"` + `aria-modal`, labelled by the visible title
-- `role="progressbar"` with `aria-valuenow` / `aria-valuetext` in determinate mode
-- Rotating messages announced via `aria-live="polite"`
-- **Focus trap** while open; focus is restored to the trigger on close
-- `prefers-reduced-motion`: animations reduced, ready state shortened (750 ms → 150 ms)
-- SSR-safe: importing the module on a server does not crash
-- The ready "ding" is synthesized with the Web Audio API (0 KB of audio assets)
+Events: `litha-open`, `litha-ready`, `litha-close`.
 
 ## Development
 

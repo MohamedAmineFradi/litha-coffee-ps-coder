@@ -13,8 +13,8 @@
   --litha-dark: #165c2e;
   --litha-coffee: #3b2418;
   --litha-coffee-top: #6d4c41;
-  --litha-font: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --litha-font-title: 'Fraunces', 'Recoleta', 'Cooper Black', Georgia, 'Times New Roman', serif;
+  --litha-font: 'Poppins', system-ui, sans-serif;
+  --litha-font-title: 'Fraunces', Georgia, serif;
   --progress: 0;
   all: initial;
   display: block;
@@ -44,7 +44,7 @@
   width: min(92vw, 400px);
   max-height: 96vh;
   overflow: hidden auto;
-  padding: 22px 22px 14px;
+  padding: 22px 22px 20px;
   border-radius: 24px;
   background:
     radial-gradient(120% 70% at 100% 0%, #efe3d3 0%, transparent 60%),
@@ -205,7 +205,6 @@
 }
 .progress-fill.is-indeterminate { width: 40%; transform: none; animation: litha-bar 1.4s ease-in-out infinite; }
 
-.made-with { margin: 10px 0 0; font-size: 0.62rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.55; }
 
 /* ---------- keyframes ---------- */
 @keyframes litha-pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.75); } }
@@ -221,7 +220,7 @@
   100% { stroke-dashoffset: -15; opacity: 0; }
 }
 @keyframes litha-float { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 50% { transform: translate(0, -9px) rotate(14deg); } }
-@keyframes litha-flash { 0% { transform: scale(1); } 40% { transform: scale(1.25); filter: brightness(1.4); } 100% { transform: scale(1); } }
+@keyframes litha-flash { 40% { transform: scale(1.25); filter: brightness(1.4); } }
 @keyframes litha-pop { from { transform: scale(0.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 @keyframes litha-bar { 0% { transform: translateX(-100%); } 100% { transform: translateX(250%); } }
 
@@ -233,10 +232,4 @@
   [data-mode='indeterminate'] .litha-screen-bar { transform: scaleX(0.5); }
   .progress-fill.is-indeterminate { transform: translateX(75%); }
   .litha-steam-path { stroke-dashoffset: 0; }
-}
-
-@media (max-width: 380px) {
-  .title { font-size: 1.3rem; }
-  .gold-badge { width: 76px; height: 76px; }
-  .progress-text { font-size: 1.2rem; }
 }

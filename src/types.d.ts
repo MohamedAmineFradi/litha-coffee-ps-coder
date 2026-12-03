@@ -24,6 +24,8 @@ export interface LithaLoaderOptions {
   colors?: LithaColors;
   /** Play a short "ding" when ready. Default: false */
   sound?: boolean;
+  /** Sound volume, 0..1. Default: 0.5 */
+  volume?: number;
   /** Wait this many ms before showing; skipped entirely if stop() comes first. Default: 0 */
   delay?: number;
   /** Interval between messages in ms (min 500). Default: 2200 */

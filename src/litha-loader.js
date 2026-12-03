@@ -1,7 +1,7 @@
 // DEV 1 — <litha-loader> Web Component (Shadow DOM, ARIA, focus trap).
 import styles from './styles.css?inline';
 import { getTemplate } from './template.js';
-import { playReadyDing } from './sound.js';
+import { playReadyDing, startBrewSound } from './sound.js';
 
 export const DRINKS = Object.freeze(['espresso', 'lungo', 'cappuccino']);
 
@@ -73,6 +73,8 @@ export class LithaLoaderElement extends Base {
     this._messages = [...DEFAULT_MESSAGES];
     this._readyMessage = DEFAULT_READY_MESSAGE;
     this._sound = false;
+    this._volume = 0.5;
+    this._stopBrew = null;
     this._delay = 0;
     this._messageInterval = 2200;
 
@@ -101,11 +103,12 @@ export class LithaLoaderElement extends Base {
 
   /** Apply options. Undefined values are ignored. Chainable. */
   configure(options = {}) {
-    const { drink, messages, readyMessage, colors, sound, delay, messageInterval } = options;
+    const { drink, messages, readyMessage, colors, sound, volume, delay, messageInterval } = options;
     if (drink !== undefined) this._setDrink(drink);
     if (Array.isArray(messages) && messages.length) this._messages = messages.map(String);
     if (readyMessage !== undefined) this._readyMessage = String(readyMessage);
     if (sound !== undefined) this._sound = Boolean(sound);
+    if (volume !== undefined) this._volume = Math.min(1, Math.max(0, Number(volume) || 0));
     if (delay !== undefined) this._delay = Math.max(0, Number(delay) || 0);
     if (messageInterval !== undefined) this._messageInterval = Math.max(500, Number(messageInterval) || 2200);
     if (colors && typeof colors === 'object') {
@@ -175,8 +178,10 @@ export class LithaLoaderElement extends Base {
       this.setProgress(100);
       stage.classList.add('is-ready');
       message.textContent = this._readyMessage;
-      if (this._sound) {
-        try { playReadyDing(); } catch { /* audio is optional */ }
+      this._stopBrewSound();
+      // no "ready" chime on an immediate close (e.g. after an error)
+      if (this._sound && !immediate) {
+        try { playReadyDing(this._volume); } catch { /* audio is optional */ }
       }
       this._emit('litha-ready');
 
@@ -222,6 +227,7 @@ export class LithaLoaderElement extends Base {
   }
 
   disconnectedCallback() {
+    this._stopBrewSound();
     clearTimeout(this._delayTimer);
     clearTimeout(this._closeTimer);
     this._stopMessages();
@@ -299,6 +305,9 @@ export class LithaLoaderElement extends Base {
       this._els.message.textContent = this._messages[this._msgIndex];
     }, this._messageInterval);
 
+    if (this._sound) {
+      try { this._stopBrew = startBrewSound(this._volume); } catch { /* audio is optional */ }
+    }
     if (!inline) {
       document.addEventListener('keydown', this._onKeydown, true);
       modal.focus({ preventScroll: true });
@@ -306,7 +315,15 @@ export class LithaLoaderElement extends Base {
     this._emit('litha-open');
   }
 
+  _stopBrewSound() {
+    if (this._stopBrew) {
+      try { this._stopBrew(); } catch { /* ignore */ }
+      this._stopBrew = null;
+    }
+  }
+
   _hide() {
+    this._stopBrewSound();
     const { overlay } = this._els;
     this._isOpen = false;
     overlay.classList.remove('open');

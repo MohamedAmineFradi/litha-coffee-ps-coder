@@ -4,12 +4,12 @@ import { registerLithaLoader } from 'litha-coffee-ps-coder';
 
 registerLithaLoader();
 
-export function LithaLoaderReact({ open = false, progress, drink, messages, readyMessage, colors, sound, delay, onReady, onClose }) {
+export function LithaLoaderReact({ open = false, progress, drink, messages, readyMessage, colors, sound, volume, delay, onReady, onClose }) {
   const ref = useRef(null);
 
   useEffect(() => {
-    ref.current?.configure({ drink, messages, readyMessage, colors, sound, delay });
-  }, [drink, messages, readyMessage, colors, sound, delay]);
+    ref.current?.configure({ drink, messages, readyMessage, colors, sound, volume, delay });
+  }, [drink, messages, readyMessage, colors, sound, volume, delay]);
 
   useEffect(() => {
     if (progress != null) ref.current?.setProgress(progress);
