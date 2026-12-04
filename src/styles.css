@@ -155,7 +155,10 @@
 /* ---------- stream (right spout pours milk for milky drinks) ---------- */
 .litha-stream { opacity: 0; transition: opacity 0.25s ease; }
 .is-pouring .litha-stream { opacity: 1; }
-.litha-stream-line { fill: none; stroke-dasharray: 10 6; animation: litha-flow 0.5s linear infinite; }
+.litha-stream-line {
+  fill: none; stroke-dasharray: none; stroke-linecap: round;
+  animation: litha-pour 0.35s ease-in-out infinite alternate;
+}
 [data-drink='latte'] .litha-stream-line + .litha-stream-line,
 [data-drink='cappuccino'] .litha-stream-line + .litha-stream-line { stroke: #f4ece0; }
 
@@ -228,7 +231,7 @@
 
 /* ---------- keyframes ---------- */
 @keyframes litha-pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.75); } }
-@keyframes litha-flow { to { stroke-dashoffset: -16; } }
+@keyframes litha-pour { to { stroke-width: 4.8px; opacity: 0.72; } }
 @keyframes litha-wave { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-8px, -1.5px); } }
 @keyframes litha-fill { 0%, 100% { transform: translateY(calc(var(--h) * 0.95)); } 80% { transform: translateY(calc(var(--h) * 0.1)); } }
 @keyframes litha-cup-in { from { transform: translateX(40px); opacity: 0; } }

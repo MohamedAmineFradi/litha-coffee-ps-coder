@@ -99,8 +99,8 @@ export const MACHINE_SVG = `
 
   <!-- coffee stream (two spouts; the right one pours milk for milky drinks) -->
   <g class="litha-stream">
-    <path class="litha-stream-line" d="M155 223 V 320" stroke="url(#litha-coffee-grad)" stroke-width="3.5" stroke-linecap="round"/>
-    <path class="litha-stream-line" d="M165 223 V 320" stroke="url(#litha-coffee-grad)" stroke-width="3.5" stroke-linecap="round"/>
+    <path class="litha-stream-line" d="M155 223 C153 250 157 286 155 320" stroke="var(--litha-crema)" stroke-width="4" stroke-linecap="round"/>
+    <path class="litha-stream-line" d="M165 223 C167 250 163 286 165 320" stroke="var(--litha-crema)" stroke-width="4" stroke-linecap="round"/>
   </g>
 
   <!-- vessels (one per drink) -->${CUPS.map(cup).join('')}
