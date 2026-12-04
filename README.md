@@ -21,6 +21,8 @@ machine fills a cup of coffee while your app loads.
 - [Real download progress](#real-download-progress)
 - [Sound](#sound)
 - [React and Vue](#react-and-vue)
+- [Angular](#angular)
+- [Svelte, SolidJS and other frameworks](#svelte-solidjs-and-other-frameworks)
 - [Configuration](#configuration)
 - [Web Component API](#web-component-api)
 - [JavaScript API](#javascript-api)
@@ -257,6 +259,140 @@ function onReady() {
 ```
 
 The Vue adapter emits `ready` and `close` events.
+
+## Angular
+
+The loader is framework-independent and can be used directly as a Web Component. No Angular-specific adapter is required.
+
+### Standalone component
+
+Import `CUSTOM_ELEMENTS_SCHEMA`, register the package, and bind the custom element:
+
+```ts
+import {
+  Component,
+  CUSTOM_ELEMENTS_SCHEMA,
+  ElementRef,
+  viewChild,
+  AfterViewInit,
+} from '@angular/core';
+import 'litha-coffee-ps-coder';
+import type { LithaLoaderElement } from 'litha-coffee-ps-coder';
+
+@Component({
+  selector: 'app-loading-demo',
+  standalone: true,
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  template: `
+    <button (click)="loading()">Start loading</button>
+
+    <litha-loader
+      #loader
+      (litha-ready)="onReady()"
+      (litha-close)="onClose()"
+    ></litha-loader>
+  `,
+})
+export class LoadingDemoComponent implements AfterViewInit {
+  readonly loader = viewChild<ElementRef<LithaLoaderElement>>('loader');
+
+  ngAfterViewInit(): void {
+    this.loader()?.nativeElement.configure({
+      drink: 'espresso',
+      sound: false,
+      colors: { primary: '#006638', accent: '#b07d2c' },
+    });
+  }
+
+  loading(): void {
+    const element = this.loader()?.nativeElement;
+    element?.start();
+    element?.setProgress(65);
+  }
+
+  onReady(): void {
+    console.log('Coffee ready');
+  }
+
+  onClose(): void {
+    console.log('Loader closed');
+  }
+}
+```
+
+For Angular versions without `viewChild()`, use `@ViewChild` with `ElementRef<LithaLoaderElement>`.
+
+### Angular module
+
+Add `CUSTOM_ELEMENTS_SCHEMA` to the module that uses `<litha-loader>`:
+
+```ts
+import { NgModule, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+
+@NgModule({
+  // imports, declarations and providers…
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+})
+export class AppModule {}
+```
+
+### Angular Promise wrapper
+
+```ts
+import { LithaLoader } from 'litha-coffee-ps-coder';
+
+async function loadDashboard(): Promise<void> {
+  const response = await LithaLoader.wrap(
+    fetch('/api/dashboard'),
+    { drink: 'lungo', delay: 400 },
+  );
+
+  const data = await response.json();
+  console.log(data);
+}
+```
+
+## Svelte, SolidJS and other frameworks
+
+Import the package once and use `<litha-loader>` like a native custom element.
+
+### Svelte
+
+```html
+<script>
+  import 'litha-coffee-ps-coder';
+
+  let loader;
+
+  function startLoading() {
+    loader.configure({ drink: 'cappuccino', sound: false });
+    loader.start();
+  }
+
+  function finishLoading() {
+    loader.setProgress(100);
+    loader.stop();
+  }
+</script>
+
+<litha-loader bind:this={loader}></litha-loader>
+<button on:click={startLoading}>Start</button>
+<button on:click={finishLoading}>Finish</button>
+```
+
+### SolidJS / Preact / Lit / Astro
+
+```js
+import 'litha-coffee-ps-coder';
+
+const loader = document.querySelector('litha-loader');
+loader.configure({ drink: 'latte', readyMessage: 'Loaded!' });
+loader.start();
+loader.setProgress(80);
+await loader.stop();
+```
+
+Framework-specific adapters are optional for frameworks that support Web Components and custom-element attributes. Lit, Preact, SolidJS, Svelte and Astro can use the element directly.
 
 ## Configuration
 
