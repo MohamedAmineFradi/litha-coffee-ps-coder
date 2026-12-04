@@ -145,11 +145,11 @@
     .check { display: inline-flex; align-items: center; gap: 10px; font-size: 0.92rem; cursor: pointer; }
     .check input { width: 18px; height: 18px; accent-color: var(--green); }
     .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
-    .slider-box { background: var(--cream); border-radius: 12px; padding: 14px 16px; margin-top: 18px; }
-    .slider-head { display: flex; justify-content: space-between; font-size: 0.9rem; font-weight: 600; margin-bottom: 6px; }
-    input[type="range"] { width: 100%; accent-color: var(--green); }
     .hint { margin: 6px 0 0; font-size: 0.8rem; color: var(--muted); }
-    .status-log { margin-top: 16px; padding: 12px 14px; border-radius: 10px; background: #f4fbf6; border-left: 4px solid var(--green); font-size: 0.9rem; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+      clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
     pre { margin: 12px 0 0; padding: 18px; border-radius: 12px; background: #141a16; color: #f3ede2; font-size: 0.82rem; white-space: pre-wrap; overflow-wrap: anywhere; }
     .steps { counter-reset: step; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
     .step { position: relative; padding-top: 52px; }
@@ -295,10 +295,8 @@
       100% { opacity: 0; transform: translate(3px, -12px) scaleY(1.2); }
     }
 
-    /* feedback: the status line and the code block react when they change */
-    .status-log.pulse { animation: log-pulse 0.9s var(--ease-out); }
+    /* feedback: the code block reacts when it changes */
     pre.flash { animation: code-flash 0.9s ease-out; }
-    @keyframes log-pulse { from { background: #d6eedd; transform: translateX(5px); } }
     @keyframes code-flash { from { box-shadow: 0 0 0 3px rgb(176 125 44 / 0.6); } }
 
     @media (max-width: 900px) {
@@ -431,17 +429,7 @@
             <button class="btn btn-outline" id="btn-fetch">Tester wrap(fetch)</button>
           </div>
 
-          <div class="slider-box">
-            <div class="slider-head">
-              <span id="slider-label">Contrôle manuel de la progression</span>
-              <span id="slider-val">0 %</span>
-            </div>
-            <input type="range" id="progress-slider" min="0" max="100" value="0"
-                   aria-labelledby="slider-label" aria-describedby="slider-help" />
-            <p id="slider-help" class="hint">Choisissez un niveau puis relâchez : la tasse se remplira jusqu'au niveau indiqué.</p>
-          </div>
-
-          <div class="status-log" id="log" role="status">Prêt pour le test.</div>
+          <p class="sr-only" id="log" role="status" aria-live="polite"></p>
         </div>
 
         <div class="card" data-reveal>
@@ -501,8 +489,6 @@ const res = await LithaLoader.wrap(fetch('/api'));</code></pre>
 
     const $ = (id) => document.getElementById(id);
     const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-    let manualLoader = null;
-
     document.querySelector('.brand').innerHTML = LOGO_SVG;
 
     // ---------- hero: live machine looping through the drinks ----------
@@ -581,41 +567,11 @@ const res = await LithaLoader.wrap(fetch('/api'));</code></pre>
       const loader = new LithaLoader(getOptions()).start();
       for (let p = 0; p <= 100; p += 5) {
         loader.setProgress(p);
-        $('progress-slider').value = String(p);
-        $('slider-val').textContent = `${p} %`;
-        $('slider-help').textContent = `Progression automatique : ${p} %.`;
         await wait(110);
       }
       await loader.stop();
       loader.destroy();
       $('log').textContent = 'Progression terminée (100 %).';
-    });
-
-    // The loader is a full-screen modal: it would cover the slider. So the slider only
-    // picks a level; on release the loader opens, fills up to that level, then serves.
-    $('progress-slider').addEventListener('input', (e) => {
-      const target = Number(e.target.value);
-      $('slider-val').textContent = `${target} %`;
-      $('slider-help').textContent = `Niveau sélectionné : ${target} %. La tasse se remplira jusqu'à ce niveau.`;
-    });
-    $('progress-slider').addEventListener('change', async (e) => {
-      if (manualLoader) return;
-      const target = Number(e.target.value);
-      $('log').textContent = `Remplissage jusqu'à ${target} %…`;
-      manualLoader = new LithaLoader(getOptions()).start();
-      for (let p = 0; p <= target; p += 2) {
-        manualLoader.setProgress(p);
-        await wait(25);
-      }
-      manualLoader.setProgress(target);
-      await wait(1500);
-      await manualLoader.stop();
-      manualLoader.destroy();
-      manualLoader = null;
-      $('log').textContent = target === 100
-        ? 'Niveau 100 % atteint : café servi.'
-        : `Niveau ${target} % affiché.`;
-      $('slider-help').textContent = `Niveau sélectionné : ${target} %. La tasse est remplie jusqu'à ce niveau.`;
     });
 
     // Simulated stream used as a fallback if the remote API is blocked or offline
@@ -710,12 +666,11 @@ const res = await LithaLoader.wrap(fetch('/api'));</code></pre>
       });
     }
 
-    // feedback pulses when the status line or the code snippet changes
+    // feedback pulse when the code snippet changes
     const replay = (el, cls) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
     const watch = (el, cls) => new MutationObserver(() => replay(el, cls))
       .observe(el, { childList: true, characterData: true, subtree: true });
     if (motionOn) {
-      watch($('log'), 'pulse');
       const codeEl = $('code-preview');
       new MutationObserver(() => replay(codeEl.parentElement, 'flash'))
         .observe(codeEl, { childList: true, characterData: true, subtree: true });
