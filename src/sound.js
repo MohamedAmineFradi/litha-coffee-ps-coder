@@ -1,6 +1,6 @@
 // DEV 2 — espresso machine sounds, synthesised with the Web Audio API (0 KB of audio files).
-//   startBrewSound(volume) : pump hum + pouring hiss + random coffee bubbles, looped while
-//                            the cup fills; returns a stop() function (soft fade out).
+//   startBrewSound(volume) : pump hum + pouring hiss, looped while the cup fills;
+//                            returns a stop() function (soft fade out).
 //   playReadyDing(volume)  : two-note bell chime when the coffee is ready.
 // Everything fails silently: sound is optional and off by default.
 
@@ -67,29 +67,10 @@ export function startBrewSound(volume) {
     pump.start(t);
     hiss.start(t);
 
-    let timer = null;
-    const blip = () => {
-      const now = c.currentTime;
-      const o = c.createOscillator();
-      const g = c.createGain();
-      const f = 360 + Math.random() * 420;
-      o.frequency.setValueAtTime(f, now);
-      o.frequency.exponentialRampToValueAtTime(f * 2, now + 0.07);
-      g.gain.setValueAtTime(0.0001, now);
-      g.gain.exponentialRampToValueAtTime(0.14, now + 0.01);
-      g.gain.exponentialRampToValueAtTime(0.0001, now + 0.09);
-      o.connect(g).connect(master);
-      o.start(now);
-      o.stop(now + 0.1);
-      timer = setTimeout(blip, 220 + Math.random() * 480);
-    };
-    timer = setTimeout(blip, 250);
-
     let stopped = false;
     return () => {
       if (stopped) return;
       stopped = true;
-      clearTimeout(timer);
       try {
         const now = c.currentTime;
         master.gain.cancelScheduledValues(now);

@@ -40,7 +40,7 @@ npm install litha-coffee-ps-coder
 Or straight from a CDN, no build step:
 
 ```html
-<script type="module" src="https://unpkg.com/litha-coffee-ps-coder"></script>
+<script type="module" src="https://unpkg.com/litha-coffee-ps-coder/dist/litha-loader.js"></script>
 ```
 
 ## Quick start
@@ -52,7 +52,7 @@ const loader = new LithaLoader({
   drink: 'cappuccino',
   colors: {
     primary: '#006638',
-    accent: '#b07d2c',
+    accent: '#D9A441',
   },
 }).start();
 
@@ -90,7 +90,7 @@ const element = document.querySelector('litha-loader');
 element.configure({
   drink: 'latte',
   readyMessage: 'Votre pause café est prête !',
-  colors: { primary: '#006638', accent: '#b07d2c' },
+  colors: { primary: '#006638', accent: '#D9A441' },
   sound: true,
   volume: 0.4,
 });
@@ -300,7 +300,7 @@ export class LoadingDemoComponent implements AfterViewInit {
     this.loader()?.nativeElement.configure({
       drink: 'espresso',
       sound: false,
-      colors: { primary: '#006638', accent: '#b07d2c' },
+      colors: { primary: '#006638', accent: '#D9A441' },
     });
   }
 
@@ -401,7 +401,7 @@ Framework-specific adapters are optional for frameworks that support Web Compone
 | `drink` | `LithaDrink` | `'espresso'` | `ristretto`, `espresso`, `lungo`, `latte`, or `cappuccino`. |
 | `messages` | `string[]` | Built-in French messages | Rotating loading messages. |
 | `readyMessage` | `string` | `'Votre café est prêt ☕'` | Message displayed after completion. |
-| `colors` | `object` | Litha theme | `{ primary, accent, bg, text }` CSS colours. |
+| `colors` | `object` | `{ primary: '#006638', accent: '#D9A441', bg: '#fef6ec', text: '#1b1b1b' }` | `{ primary, accent, bg, text }` CSS colours. |
 | `sound` | `boolean` | `false` | Enables the synthesized brewing ambience and ready chime. |
 | `volume` | `number` | `0.5` | Audio volume from `0` to `1`. |
 | `delay` | `number` | `0` | Milliseconds before the loader appears. |
@@ -431,9 +431,9 @@ const loader = new LithaLoader({
   readyMessage: 'Chargement terminé !',
   colors: {
     primary: '#006638',
-    accent: '#b07d2c',
+    accent: '#D9A441',
     bg: '#fef6ec',
-    text: '#1d2b22',
+    text: '#1b1b1b',
   },
 }).start();
 ```
@@ -560,4 +560,4 @@ src/styles.css       Loader styles and animations
 
 ## Licence
 
-© PS_coder_2.0 — Nuit de l'Info 2026.
+MIT — © PS_coder_2.0, Nuit de l'Info 2026. Voir [LICENSE](./LICENSE).

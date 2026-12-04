@@ -16,9 +16,17 @@ export function LithaLoaderReact({ open = false, progress, drink, messages, read
   }, [progress]);
 
   useEffect(() => {
-    if (open) ref.current?.start();
-    else ref.current?.stop();
-  }, [open]);
+    const el = ref.current;
+    if (!el) return;
+    if (open) {
+      el.start();
+      // start() resets to indeterminate: re-apply the prop so a static
+      // progress value still renders (and is restored when reopening).
+      if (progress != null) el.setProgress(progress);
+    } else {
+      el.stop();
+    }
+  }, [open, progress]);
 
   useEffect(() => {
     const el = ref.current;

@@ -235,6 +235,43 @@ describe('LithaLoader.wrap()', () => {
   });
 });
 
+describe('progress persistence', () => {
+  it('keeps progress set before start() (adapter mount order)', () => {
+    const loader = new LithaLoader();
+    loader.setProgress(65);
+    loader.start();
+
+    expect(loader.el.progress).toBe(65);
+    expect(part(loader.el, 'stage').dataset.mode).toBe('determinate');
+    expect(part(loader.el, 'progressbar').getAttribute('aria-valuenow')).toBe('65');
+    loader.destroy();
+  });
+
+  it('setProgress(null) returns to indeterminate and drops the progress attribute', () => {
+    const loader = new LithaLoader().start();
+    loader.el.setAttribute('progress', '65');
+    expect(loader.el.progress).toBe(65);
+
+    expect(loader.setProgress(null)).toBe(loader);
+    expect(loader.el.progress).toBeNull();
+    expect(loader.el.hasAttribute('progress')).toBe(false);
+    expect(part(loader.el, 'stage').dataset.mode).toBe('indeterminate');
+    expect(part(loader.el, 'progressbar').hasAttribute('aria-valuenow')).toBe(false);
+    loader.destroy();
+  });
+
+  it('start() after stop() begins indeterminate again', async () => {
+    const loader = new LithaLoader().start();
+    loader.setProgress(80);
+    await loader.stop(true);
+
+    loader.start();
+    expect(loader.el.progress).toBeNull();
+    expect(part(loader.el, 'stage').dataset.mode).toBe('indeterminate');
+    loader.destroy();
+  });
+});
+
 describe('declarative HTML usage', () => {
   it('<litha-loader progress="40" drink="cappuccino" open>', () => {
     document.body.innerHTML = '<litha-loader progress="40" drink="cappuccino" open></litha-loader>';

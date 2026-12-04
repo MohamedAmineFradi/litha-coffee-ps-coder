@@ -31,8 +31,13 @@ export const LithaLoaderVue = defineComponent({
       configure();
       el.value.addEventListener('litha-ready', onReady);
       el.value.addEventListener('litha-close', onClose);
-      if (props.progress != null) el.value.setProgress(props.progress);
-      if (props.open) el.value.start();
+      if (props.open) {
+        el.value.start();
+        // start() resets to indeterminate: re-apply the prop (also on reopen).
+        if (props.progress != null) el.value.setProgress(props.progress);
+      } else if (props.progress != null) {
+        el.value.setProgress(props.progress);
+      }
     });
     onBeforeUnmount(() => {
       el.value?.removeEventListener('litha-ready', onReady);
@@ -41,7 +46,11 @@ export const LithaLoaderVue = defineComponent({
 
     watch(() => [props.drink, props.messages, props.readyMessage, props.colors, props.sound, props.volume, props.delay], configure, { deep: true });
     watch(() => props.progress, (p) => { if (p != null) el.value?.setProgress(p); });
-    watch(() => props.open, (o) => (o ? el.value?.start() : el.value?.stop()));
+    watch(() => props.open, (o) => {
+      if (!o) return el.value?.stop();
+      el.value?.start();
+      if (props.progress != null) el.value?.setProgress(props.progress);
+    });
 
     return () => h('litha-loader', { ref: el });
   },

@@ -1,15 +1,23 @@
 {
   "name": "litha-coffee-ps-coder",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Loader web component: a Litha Espresso coffee machine fills a cup while your app loads. Framework-free, accessible, zero dependencies.",
   "author": "PS_coder_2.0",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Mohamed-Fedi-Belaid/litha-coffee-ps-coder.git"
+  },
+  "homepage": "https://mohamed-fedi-belaid.github.io/litha-coffee-ps-coder/",
+  "bugs": {
+    "url": "https://github.com/Mohamed-Fedi-Belaid/litha-coffee-ps-coder/issues"
+  },
   "type": "module",
   "main": "./dist/litha-loader.umd.cjs",
   "module": "./dist/litha-loader.js",
   "types": "./src/types.d.ts",
-  "unpkg": "./dist/litha-loader.umd.cjs",
-  "jsdelivr": "./dist/litha-loader.umd.cjs",
+  "unpkg": "./dist/litha-loader.js",
+  "jsdelivr": "./dist/litha-loader.js",
   "exports": {
     ".": {
       "types": "./src/types.d.ts",
@@ -40,7 +48,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "size": "node scripts/size.js",
-    "prepublishOnly": "npm test && npm run build"
+    "prepublishOnly": "npm test && npm run build && npm run size"
   },
   "keywords": [
     "loader",

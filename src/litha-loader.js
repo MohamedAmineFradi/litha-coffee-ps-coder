@@ -81,6 +81,7 @@ export class LithaLoaderElement extends Base {
     this._isOpen = false;
     this._pending = false;
     this._progress = null; // null = indeterminate
+    this._progressFromUser = false; // setProgress() was called since the last stop
     this._msgIndex = 0;
     this._delayTimer = null;
     this._msgTimer = null;
@@ -127,7 +128,8 @@ export class LithaLoaderElement extends Base {
     stage.classList.add('is-pouring');
 
     if (this.hasAttribute('progress')) this.setProgress(this.getAttribute('progress'));
-    else this._setIndeterminate();
+    // Keep a progress set programmatically before start() (React/Vue adapters).
+    else if (!this._progressFromUser) this._setIndeterminate();
 
     if (this._delay > 0) {
       this._pending = true;
@@ -142,10 +144,19 @@ export class LithaLoaderElement extends Base {
     return this;
   }
 
-  /** Switch to determinate mode and set the fill level (clamped to 0..100). Chainable. */
+  /**
+   * Switch to determinate mode and set the fill level (clamped to 0..100).
+   * `null` / `undefined` returns to indeterminate mode. Chainable.
+   */
   setProgress(value) {
+    if (value === null || value === undefined) {
+      this._reflect('progress', false);
+      this._setIndeterminate();
+      return this;
+    }
     const v = clampProgress(value);
     this._progress = v;
+    this._progressFromUser = true;
     this._setMode('determinate');
     const rounded = Math.round(v);
     this.style.setProperty('--progress', String(v / 100));
@@ -176,6 +187,7 @@ export class LithaLoaderElement extends Base {
       const { stage, message } = this._els;
       stage.classList.remove('is-pouring');
       this.setProgress(100);
+      this._progressFromUser = false; // a later start() begins empty again
       stage.classList.add('is-ready');
       message.textContent = this._readyMessage;
       this._stopBrewSound();
@@ -263,6 +275,7 @@ export class LithaLoaderElement extends Base {
 
   _setIndeterminate() {
     this._progress = null;
+    this._progressFromUser = false;
     this._setMode('indeterminate');
     this.style.removeProperty('--progress');
     this._els.progressbar.removeAttribute('aria-valuenow');

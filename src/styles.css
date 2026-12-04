@@ -1,5 +1,5 @@
 /* DEV 2 — visual skin inspired by litha-espresso.fr, injected into the Shadow DOM.
-   Palette: Litha green #006638, button green #165c2e, cream #fbf4ec, gold badge #b07d2c.
+   Palette: Litha green #006638, button green #165c2e, cream #fef6ec, gold badge #D9A441.
    Fonts: Poppins (site body font) and a bold serif for titles; both are used if the
    host page loads them, otherwise system fallbacks apply (the component loads nothing).
    State hooks set by the JS: .machine-stage.is-pouring / .is-ready,
@@ -7,8 +7,8 @@
 
 :host {
   --litha-primary: #006638;
-  --litha-accent: #b07d2c;
-  --litha-bg: #fbf4ec;
+  --litha-accent: #D9A441;
+  --litha-bg: #fef6ec;
   --litha-text: #1b1b1b;
   --litha-dark: #165c2e;
   --litha-coffee: #3b2418;
@@ -57,7 +57,7 @@
   transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.2);
 }
 .overlay.open .modal { transform: none; }
-.modal:focus-visible { outline: 3px solid var(--litha-accent); outline-offset: 3px; }
+.modal:focus-visible { outline: 3px solid var(--litha-primary); outline-offset: 3px; }
 
 /* inline mode: <litha-loader inline> sits in the page (preview card) */
 :host([inline]) .overlay { opacity: 1; transition: none; position: relative; inset: auto; z-index: auto; display: block; padding: 0; background: none; }
@@ -108,7 +108,6 @@
 .machine-stage { position: relative; margin-top: 4px; }
 /* drinks: coffee colour (bottom/top) and surface layer (crema or milk foam) */
 .machine-stage[data-drink='ristretto'] { --litha-coffee: #24130a; --litha-coffee-top: #43271a; --litha-crema: #b5763d; }
-.machine-stage[data-drink='espresso'] { --litha-crema: #c58a4e; }
 .machine-stage[data-drink='lungo'] { --litha-coffee: #4a2c1c; --litha-coffee-top: #7a5038; --litha-crema: #c99a62; }
 .machine-stage[data-drink='latte'] { --litha-coffee: #a9784f; --litha-coffee-top: #c99f74; --litha-crema: #fbf3e6; }
 .machine-stage[data-drink='cappuccino'] { --litha-coffee: #7d5538; --litha-coffee-top: #a9784f; --litha-crema: #fdf7ee; }
@@ -135,8 +134,9 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(circle at 30% 25%, #d8ab5c, var(--litha-accent) 60%, #8a5f1e);
-  color: #fff;
+  background: radial-gradient(circle at 30% 25%, #efd08a, var(--litha-accent) 60%, #a97a1f);
+  /* Dark ink: #D9A441 only reaches 2.25:1 against white, 7.6:1 against this ink. */
+  color: #231a08;
   box-shadow: 0 8px 18px rgb(120 80 20 / 0.35), inset 0 0 0 3px rgb(255 255 255 / 0.25);
   transform: rotate(-6deg);
   transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -199,8 +199,6 @@
 /* ---------- beans ---------- */
 .litha-bean { transform-box: fill-box; transform-origin: center; animation: litha-float 5s ease-in-out infinite; }
 .litha-bean.b2 { animation-delay: 1.2s; animation-duration: 6s; }
-.litha-bean.b3 { animation-delay: 0.6s; }
-.litha-bean.b4 { animation-delay: 1.8s; animation-duration: 5.5s; }
 
 /* ---------- message + progress ---------- */
 .message { min-height: 1.5em; margin: 8px 0 12px; font-size: 0.95rem; font-weight: 500; }

@@ -23,13 +23,13 @@
     /* Style inspired by litha-espresso.fr: cream background, Litha green, bold serif titles,
        Poppins text, dark green uppercase buttons, black secondary button, gold round badge. */
     :root {
-      --cream: #fbf4ec;
+      --cream: #fef6ec;
       --beige: #efe3d3;
       --ink: #1b1b1b;
       --muted: #5b5248;
       --green: #006638;
       --green-dark: #165c2e;
-      --gold: #b07d2c;
+      --gold: #D9A441;
       --card: #ffffff;
       --border: #eadfce;
       --serif: 'Fraunces', 'Recoleta', Georgia, serif;
@@ -60,7 +60,7 @@
       transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
     }
     .btn:hover { transform: translateY(-1px); }
-    .btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+    .btn:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
     .btn-green { background: var(--green-dark); color: #fff; }
     .btn-green:hover { background: var(--green); }
     .btn-black { background: #0d0d0d; color: #fff; }
@@ -110,38 +110,10 @@
       display: grid; place-items: center; background: var(--green); color: #fff; font-size: 0.75rem; font-weight: 800;
     }
     .drink-card:has(input:focus-visible) { outline: 3px solid var(--gold); outline-offset: 2px; }
-    .dc-name { padding-right: 22px; font-family: var(--serif); font-weight: 800; font-size: 1.05rem; }
-    .drink-cup {
-      --cup-width: 40px; --cup-height: 32px; --coffee-color: #3b2418; --foam-color: #b98553;
-      position: relative; display: block; align-self: center; flex: 1 0 64px; width: 76px; min-height: 64px;
-    }
-    .drink-cup[data-drink='ristretto'] { --cup-width: 34px; --cup-height: 26px; --coffee-color: #28170f; }
-    .drink-cup[data-drink='lungo'] { --cup-width: 42px; --cup-height: 43px; --coffee-color: #513522; }
-    .drink-cup[data-drink='latte'] {
-      --cup-width: 36px; --cup-height: 48px;
-      --coffee-color: linear-gradient(to bottom, #f1dfca 0 35%, #b9916e 35% 100%); --foam-color: #fffaf1;
-    }
-    .drink-cup[data-drink='cappuccino'] { --cup-width: 48px; --cup-height: 35px; --coffee-color: #9a6d4c; --foam-color: #f5e8d6; }
-    .drink-cup__saucer {
-      position: absolute; bottom: 7px; left: 50%; width: calc(var(--cup-width) + 22px); height: 8px;
-      border: 2px solid #d8caba; border-radius: 50%; background: #fff; transform: translateX(-50%);
-    }
-    .drink-cup__handle {
-      position: absolute; bottom: 18px; left: calc(50% + var(--cup-width) / 2 - 1px); width: 17px; height: 20px;
-      border: 4px solid #d8caba; border-left: 0; border-radius: 0 12px 12px 0;
-    }
-    .drink-cup__body {
-      position: absolute; bottom: 14px; left: 50%; width: var(--cup-width); height: var(--cup-height);
-      overflow: hidden; border: 2px solid #d8caba; border-radius: 5px 5px 12px 12px;
-      background: #fff; transform: translateX(-50%);
-    }
-    .drink-cup__coffee {
-      position: absolute; inset: 4px 3px 3px; border-radius: 3px 3px 7px 7px; background: var(--coffee-color);
-    }
-    .drink-cup__coffee::before {
-      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--foam-color);
-    }
-    .drink-cup[data-drink='cappuccino'] .drink-cup__coffee::before { height: 8px; border-radius: 50%; }
+    .dc-name { font-family: var(--serif); font-weight: 800; font-size: 1.05rem; }
+    .dc-vol { font-size: 0.78rem; font-weight: 600; color: var(--green-dark); }
+    .dc-beans { font-size: 0.7rem; letter-spacing: 2px; color: #6d4c41; }
+    .dc-desc { font-size: 0.78rem; color: var(--muted); }
     .check { display: inline-flex; align-items: center; gap: 10px; font-size: 0.92rem; cursor: pointer; }
     .check input { width: 18px; height: 18px; accent-color: var(--green); }
     .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
@@ -417,7 +389,7 @@
             </label>
             <label class="field">
               Couleur accent
-              <input type="color" id="color-accent" value="#b07d2c" />
+              <input type="color" id="color-accent" value="#D9A441" />
             </label>
           </div>
 

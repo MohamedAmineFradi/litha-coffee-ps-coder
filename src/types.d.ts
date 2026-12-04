@@ -3,13 +3,13 @@
 export type LithaDrink = 'ristretto' | 'espresso' | 'lungo' | 'latte' | 'cappuccino';
 
 export interface LithaColors {
-  /** Machine / accents. Default: Litha green #006638 */
+  /** Machine, screen and badge green. Default: #006638 */
   primary?: string;
-  /** Coffee colour. Default: #6f4e37 */
+  /** Gold badge, LED and focus accents. Default: #D9A441 */
   accent?: string;
   /** Modal background. Default: #fef6ec */
   bg?: string;
-  /** Text colour. Default: #1d2b22 */
+  /** Text colour. Default: #1b1b1b */
   text?: string;
 }
 
@@ -45,7 +45,8 @@ export declare class LithaLoaderElement extends HTMLElement {
   readonly progress: number | null;
   configure(options?: Omit<LithaLoaderOptions, 'container'>): this;
   start(): this;
-  setProgress(value: number | string): this;
+  /** `null` / `undefined` returns to indeterminate mode. */
+  setProgress(value: number | string | null): this;
   stop(immediate?: boolean): Promise<void>;
 }
 
@@ -55,7 +56,7 @@ export declare class LithaLoader {
   readonly el: LithaLoaderElement;
   readonly isOpen: boolean;
   start(): this;
-  setProgress(value: number): this;
+  setProgress(value: number | string | null): this;
   stop(immediate?: boolean): Promise<void>;
   destroy(): void;
   /**
@@ -81,7 +82,16 @@ export interface LithaLoaderReactProps extends Omit<LithaLoaderOptions, 'contain
   onReady?: (event: Event) => void;
   onClose?: (event: Event) => void;
 }
-export declare function LithaLoaderReact(props: LithaLoaderReactProps): unknown;
+/**
+ * Structural stand-in for React's `ReactElement`, so the core types never import
+ * React (an optional peer). It is assignable to `React.JSX.Element`.
+ */
+export interface LithaLoaderReactElement {
+  readonly type: any;
+  readonly props: any;
+  readonly key: string | null;
+}
+export declare function LithaLoaderReact(props: LithaLoaderReactProps): LithaLoaderReactElement;
 
 // ---- litha-coffee-ps-coder/vue ----
 export declare const LithaLoaderVue: unknown;
