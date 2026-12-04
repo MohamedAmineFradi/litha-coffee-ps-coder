@@ -2,6 +2,7 @@ name: Publish npm Package
 
 on:
   push:
+    branches: ["main"]
     tags: ["v*"]
 
 permissions:
