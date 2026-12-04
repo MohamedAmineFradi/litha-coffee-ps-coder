@@ -1,6 +1,6 @@
 {
   "name": "litha-coffee-ps-coder",
-  "version": "0.1.0",
+  "version": "0.1.3",
   "description": "Loader web component: a Litha Espresso coffee machine fills a cup while your app loads. Framework-free, accessible, zero dependencies.",
   "author": "PS_coder_2.0",
   "license": "MIT",
