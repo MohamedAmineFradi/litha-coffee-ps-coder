@@ -1,16 +1,25 @@
 # ☕ litha-coffee-ps-coder
 
+[![npm version](https://img.shields.io/npm/v/litha-coffee-ps-coder.svg)](https://www.npmjs.com/package/litha-coffee-ps-coder)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Bundle Size](https://img.shields.io/bundlephobia/minzip/litha-coffee-ps-coder)](https://bundlephobia.com/package/litha-coffee-ps-coder)
+
 > **Faites couler le café, pas les performances !**
+> 
 > Nuit de l'Info 2026 — défi Litha Espresso — équipe **PS_coder_2.0**
 
-A loading indicator that actually makes you want to wait: a Litha Espresso
-machine fills a cup of coffee while your app loads.
+Un indicateur de chargement qui donne envie d'attendre : une machine à café Litha Espresso remplit une tasse pendant que votre application charge.
 
-- **Web Component** — one tag, any framework, no framework required
-- **0 runtime dependency** — no React, no Vue, no polyfill, no audio asset
-- **Accessible** — ARIA dialog + progressbar, focus trap, `prefers-reduced-motion`
-- **Real progress** — track an actual `fetch()` download, byte by byte
-- **Themable** — colours, drinks, messages, sound… all configurable
+## ✨ Caractéristiques
+
+- 🎯 **Web Component** — une seule balise, n'importe quel framework, aucun framework requis
+- 📦 **Zéro dépendance runtime** — pas de React, pas de Vue, pas de polyfill, pas de fichier audio
+- ♿ **Accessible** — dialogue ARIA + progressbar, piège de focus, `prefers-reduced-motion`
+- 📊 **Progression réelle** — suivi d'un téléchargement `fetch()` octet par octet
+- 🎨 **Personnalisable** — couleurs, boissons, messages, son… tout est configurable
+- 🔊 **Son synthétisé** — ambiance de machine à café générée avec Web Audio API (0 Ko)
+- ⚡ **Léger et performant** — optimisé pour la performance
+- 🌍 **Compatible tous navigateurs modernes** — Chrome, Firefox, Safari, Edge
 
 ## Table of contents
 
