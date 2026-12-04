@@ -77,7 +77,7 @@
     section.block { padding: 64px 0 8px; }
     .kicker { display: inline-block; font-weight: 700; color: var(--green); text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.8rem; }
     h2.section-title { font-family: var(--serif); font-weight: 900; font-size: clamp(1.7rem, 3vw, 2.4rem); line-height: 1.1; margin: 6px 0 24px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; align-items: start; }
     .card { background: var(--card); border-radius: 18px; padding: 26px; box-shadow: 0 6px 24px rgb(60 40 20 / 0.07); }
     .card h3 { margin: 0 0 16px; font-size: 1.15rem; color: var(--green-dark); }
     .row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
@@ -88,7 +88,8 @@
     .menu { border: 0; padding: 0; margin: 0 0 18px; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
     .menu legend { font-size: 0.88rem; font-weight: 600; margin-bottom: 8px; padding: 0; }
     .drink-card {
-      position: relative; display: grid; gap: 2px; padding: 12px 14px; border-radius: 14px; cursor: pointer;
+      position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 4px;
+      min-height: 132px; padding: 12px 14px; border-radius: 14px; cursor: pointer;
       background: var(--cream); border: 2px solid transparent; transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
     }
     .drink-card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgb(60 40 20 / 0.1); }
@@ -99,10 +100,38 @@
       display: grid; place-items: center; background: var(--green); color: #fff; font-size: 0.75rem; font-weight: 800;
     }
     .drink-card:has(input:focus-visible) { outline: 3px solid var(--gold); outline-offset: 2px; }
-    .dc-name { font-family: var(--serif); font-weight: 800; font-size: 1.05rem; }
-    .dc-vol { font-size: 0.78rem; font-weight: 600; color: var(--green-dark); }
-    .dc-beans { font-size: 0.7rem; letter-spacing: 2px; color: #6d4c41; }
-    .dc-desc { font-size: 0.78rem; color: var(--muted); }
+    .dc-name { padding-right: 22px; font-family: var(--serif); font-weight: 800; font-size: 1.05rem; }
+    .drink-cup {
+      --cup-width: 40px; --cup-height: 32px; --coffee-color: #3b2418; --foam-color: #b98553;
+      position: relative; display: block; align-self: center; flex: 1 0 64px; width: 76px; min-height: 64px;
+    }
+    .drink-cup[data-drink='ristretto'] { --cup-width: 34px; --cup-height: 26px; --coffee-color: #28170f; }
+    .drink-cup[data-drink='lungo'] { --cup-width: 42px; --cup-height: 43px; --coffee-color: #513522; }
+    .drink-cup[data-drink='latte'] {
+      --cup-width: 36px; --cup-height: 48px;
+      --coffee-color: linear-gradient(to bottom, #f1dfca 0 35%, #b9916e 35% 100%); --foam-color: #fffaf1;
+    }
+    .drink-cup[data-drink='cappuccino'] { --cup-width: 48px; --cup-height: 35px; --coffee-color: #9a6d4c; --foam-color: #f5e8d6; }
+    .drink-cup__saucer {
+      position: absolute; bottom: 7px; left: 50%; width: calc(var(--cup-width) + 22px); height: 8px;
+      border: 2px solid #d8caba; border-radius: 50%; background: #fff; transform: translateX(-50%);
+    }
+    .drink-cup__handle {
+      position: absolute; bottom: 18px; left: calc(50% + var(--cup-width) / 2 - 1px); width: 17px; height: 20px;
+      border: 4px solid #d8caba; border-left: 0; border-radius: 0 12px 12px 0;
+    }
+    .drink-cup__body {
+      position: absolute; bottom: 14px; left: 50%; width: var(--cup-width); height: var(--cup-height);
+      overflow: hidden; border: 2px solid #d8caba; border-radius: 5px 5px 12px 12px;
+      background: #fff; transform: translateX(-50%);
+    }
+    .drink-cup__coffee {
+      position: absolute; inset: 4px 3px 3px; border-radius: 3px 3px 7px 7px; background: var(--coffee-color);
+    }
+    .drink-cup__coffee::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--foam-color);
+    }
+    .drink-cup[data-drink='cappuccino'] .drink-cup__coffee::before { height: 8px; border-radius: 50%; }
     .check { display: inline-flex; align-items: center; gap: 10px; font-size: 0.92rem; cursor: pointer; }
     .check input { width: 18px; height: 18px; accent-color: var(--green); }
     .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
@@ -122,7 +151,28 @@
     .step p { margin: 0 0 6px; font-weight: 600; }
     .step pre { margin-top: 8px; }
 
-    footer { margin-top: 72px; background: var(--green-dark); color: #fff; }
+    .footer-prelude {
+      display: grid; grid-template-columns: 1fr 1fr 1fr; place-items: end center; height: 128px;
+      margin-top: 48px; padding: 0 8%; overflow: hidden; background: var(--cream);
+    }
+    .footer-prelude svg { display: block; width: 52px; height: 76px; fill: var(--green); }
+    .footer-prelude .footer-bolt { animation: footer-bolt-float 3.4s ease-in-out infinite; }
+    .footer-prelude .footer-cup { width: 68px; height: 96px; animation: footer-cup-bob 3s ease-in-out infinite; }
+    .footer-prelude .footer-bolt:last-child { animation-delay: 0.8s; }
+    .footer-cup .steam { transform-box: fill-box; transform-origin: center bottom; animation: footer-steam-rise 2.2s ease-in-out infinite; }
+    @keyframes footer-bolt-float {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-7px) rotate(3deg); }
+    }
+    @keyframes footer-cup-bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes footer-steam-rise {
+      0%, 100% { opacity: 0.45; transform: translateY(2px) scaleY(0.9); }
+      50% { opacity: 1; transform: translateY(-3px) scaleY(1.05); }
+    }
+    footer { margin-top: 0; background: var(--green-dark); color: #fff; }
     footer .container { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; padding-top: 28px; padding-bottom: 28px; }
     footer p { margin: 0; opacity: 0.9; }
     footer a { font-weight: 600; }
@@ -133,6 +183,9 @@
       .nav { display: none; }
       .hero { grid-template-columns: 1fr; padding: 36px 22px 30px; }
       .hero-visual { max-width: 340px; }
+      .footer-prelude { height: 104px; margin-top: 32px; padding: 0 5%; }
+      .footer-prelude svg { width: 42px; height: 62px; }
+      .footer-prelude .footer-cup { width: 56px; height: 80px; }
       .btn-big { width: 100%; padding: 18px 20px; }
       .hero .caption { margin-left: 0; text-align: center; }
     }
@@ -140,10 +193,13 @@
       .header-cta .btn-black { display: none; }
       .grid { grid-template-columns: 1fr; }
       .card { padding: 20px; }
+      .step { padding: 70px 20px 20px; }
+      .step::before { top: 20px; left: 20px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .btn { transition: none; }
+      .footer-prelude svg, .footer-cup .steam { animation: none; }
     }
   </style>
 </head>
@@ -194,33 +250,28 @@
             <legend>Choisissez votre boisson</legend>
             <label class="drink-card">
               <input type="radio" name="drink" value="ristretto" />
-              <span class="dc-name">Ristretto</span><span class="dc-vol">15 ml · petit</span>
-              <span class="dc-beans" aria-label="Intensité 5 sur 5">●●●●●</span>
-              <span class="dc-desc">Court et très intense</span>
+              <span class="dc-name">Ristretto</span>
+              <span class="drink-cup" data-drink="ristretto" aria-hidden="true"><span class="drink-cup__saucer"></span><span class="drink-cup__handle"></span><span class="drink-cup__body"><span class="drink-cup__coffee"></span></span></span>
             </label>
             <label class="drink-card">
               <input type="radio" name="drink" value="espresso" checked />
-              <span class="dc-name">Espresso</span><span class="dc-vol">30 ml</span>
-              <span class="dc-beans" aria-label="Intensité 4 sur 5">●●●●○</span>
-              <span class="dc-desc">L'original, crème noisette</span>
+              <span class="dc-name">Espresso</span>
+              <span class="drink-cup" data-drink="espresso" aria-hidden="true"><span class="drink-cup__saucer"></span><span class="drink-cup__handle"></span><span class="drink-cup__body"><span class="drink-cup__coffee"></span></span></span>
             </label>
             <label class="drink-card">
               <input type="radio" name="drink" value="lungo" />
-              <span class="dc-name">Café long</span><span class="dc-vol">110 ml</span>
-              <span class="dc-beans" aria-label="Intensité 3 sur 5">●●●○○</span>
-              <span class="dc-desc">Allongé et doux</span>
+              <span class="dc-name">Café long</span>
+              <span class="drink-cup" data-drink="lungo" aria-hidden="true"><span class="drink-cup__saucer"></span><span class="drink-cup__handle"></span><span class="drink-cup__body"><span class="drink-cup__coffee"></span></span></span>
             </label>
             <label class="drink-card">
               <input type="radio" name="drink" value="latte" />
-              <span class="dc-name">Café au lait</span><span class="dc-vol">200 ml</span>
-              <span class="dc-beans" aria-label="Intensité 2 sur 5">●●○○○</span>
-              <span class="dc-desc">Lait chaud, fine mousse</span>
+              <span class="dc-name">Café au lait</span>
+              <span class="drink-cup" data-drink="latte" aria-hidden="true"><span class="drink-cup__saucer"></span><span class="drink-cup__handle"></span><span class="drink-cup__body"><span class="drink-cup__coffee"></span></span></span>
             </label>
             <label class="drink-card">
               <input type="radio" name="drink" value="cappuccino" />
-              <span class="dc-name">Cappuccino</span><span class="dc-vol">150 ml</span>
-              <span class="dc-beans" aria-label="Intensité 3 sur 5">●●●○○</span>
-              <span class="dc-desc">Dôme de mousse et cacao</span>
+              <span class="dc-name">Cappuccino</span>
+              <span class="drink-cup" data-drink="cappuccino" aria-hidden="true"><span class="drink-cup__saucer"></span><span class="drink-cup__handle"></span><span class="drink-cup__body"><span class="drink-cup__coffee"></span></span></span>
             </label>
           </fieldset>
           <div class="row">
@@ -290,6 +341,15 @@ const res = await LithaLoader.wrap(fetch('/api'));</code></pre>
     </section>
   </main>
 
+  <div class="footer-prelude" aria-hidden="true">
+    <svg class="footer-bolt" viewBox="0 0 64 96"><path d="M25 2 6 36h17L15 63l37-42H33L42 2z" /></svg>
+    <svg class="footer-cup" viewBox="0 0 80 96">
+      <path d="M18 43h44l-5 39a9 9 0 0 1-9 8H32a9 9 0 0 1-9-8z" />
+      <path d="M18 44c8-7 36-7 44 0" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="5" />
+      <path class="steam" d="M31 31c-9-8 7-11 0-22m16 22c-9-8 7-11 0-22" fill="none" stroke="#006638" stroke-linecap="round" stroke-width="4" />
+    </svg>
+    <svg class="footer-bolt" viewBox="0 0 64 96"><path d="M25 2 6 36h17L15 63l37-42H33L42 2z" /></svg>
+  </div>
   <footer>
     <div class="container">
       <p>☕ Défi <b>Litha Espresso</b> — Nuit de l'Info 2026 — équipe <b>PS_coder_2.0</b></p>
