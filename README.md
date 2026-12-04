@@ -179,7 +179,7 @@ const result = await LithaLoader.wrap(() => loadDashboard(), {
 
 ## Sound
 
-Machine sound is optional and disabled by default. It uses the Web Audio API and contains no external audio file.
+Machine sound is enabled by default. It uses the Web Audio API and contains no external audio file.
 
 ```js
 const loader = new LithaLoader({
@@ -402,7 +402,7 @@ Framework-specific adapters are optional for frameworks that support Web Compone
 | `messages` | `string[]` | Built-in French messages | Rotating loading messages. |
 | `readyMessage` | `string` | `'Votre café est prêt ☕'` | Message displayed after completion. |
 | `colors` | `object` | `{ primary: '#006638', accent: '#D9A441', bg: '#fef6ec', text: '#1b1b1b' }` | `{ primary, accent, bg, text }` CSS colours. |
-| `sound` | `boolean` | `false` | Enables the synthesized brewing ambience and ready chime. |
+| `sound` | `boolean` | `true` | Enables the synthesized brewing ambience and ready chime. |
 | `volume` | `number` | `0.5` | Audio volume from `0` to `1`. |
 | `delay` | `number` | `0` | Milliseconds before the loader appears. |
 | `messageInterval` | `number` | `2200` | Milliseconds between messages; minimum `500`. |

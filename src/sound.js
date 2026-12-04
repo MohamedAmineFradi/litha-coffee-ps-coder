@@ -2,7 +2,7 @@
 //   startBrewSound(volume) : pump hum + pouring hiss, looped while the cup fills;
 //                            returns a stop() function (soft fade out).
 //   playReadyDing(volume)  : two-note bell chime when the coffee is ready.
-// Everything fails silently: sound is optional and off by default.
+// Everything fails silently: sound is enabled by default and can be disabled.
 
 let ctx = null;
 let noiseBuf = null;

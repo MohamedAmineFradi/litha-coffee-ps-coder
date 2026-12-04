@@ -16,11 +16,15 @@ beforeEach(() => {
 afterEach(() => vi.useRealTimers());
 
 describe('sound integration', () => {
-  it('is silent by default', async () => {
+  it('plays by default', async () => {
+    vi.useFakeTimers();
     const loader = new LithaLoader().start();
-    await loader.stop(true);
-    expect(sound.startBrewSound).not.toHaveBeenCalled();
-    expect(sound.playReadyDing).not.toHaveBeenCalled();
+    expect(sound.startBrewSound).toHaveBeenCalledWith(0.5);
+
+    const done = loader.stop();
+    expect(sound.playReadyDing).toHaveBeenCalledWith(0.5);
+    await vi.advanceTimersByTimeAsync(800);
+    await done;
     loader.destroy();
   });
 

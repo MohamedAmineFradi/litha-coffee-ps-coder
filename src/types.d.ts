@@ -22,7 +22,7 @@ export interface LithaLoaderOptions {
   readyMessage?: string;
   /** Theme colours (CSS variables on the host). */
   colors?: LithaColors;
-  /** Play a short "ding" when ready. Default: false */
+  /** Play a short "ding" when ready. Default: true */
   sound?: boolean;
   /** Sound volume, 0..1. Default: 0.5 */
   volume?: number;

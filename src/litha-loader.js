@@ -72,7 +72,7 @@ export class LithaLoaderElement extends Base {
     this._drink = 'espresso';
     this._messages = [...DEFAULT_MESSAGES];
     this._readyMessage = DEFAULT_READY_MESSAGE;
-    this._sound = false;
+    this._sound = true;
     this._volume = 0.5;
     this._stopBrew = null;
     this._delay = 0;
